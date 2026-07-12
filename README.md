@@ -40,9 +40,9 @@ in `checkpoints/` directly with `src/eval/eval.py`.
 Manuscript under review; citation will be updated on publication.
 
 ```bibtex
-@unpublished{li2026cbm,
+@unpublished{anon2026cbm,
   title  = {Condition-Based Maintenance with Language Models},
-  author = {Li, Yongtong},
+  author = {[Author]},
   note   = {Manuscript under review},
   year   = {2026}
 }
