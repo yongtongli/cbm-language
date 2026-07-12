@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+outputs/
+*.joblib
+*.pt
+!checkpoints/**/*.pt
+.DS_Store
+data/*.csv
