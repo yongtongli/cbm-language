@@ -1,7 +1,7 @@
 # cbm-language-pomdp
 
 Code for the synthetic steam-generator (SG) benchmark in "*Condition-Based
-Maintenance with Language Models*" (manuscript under review): a POMDP with
+Maintenance with Language Models*" : a POMDP with
 Bayesian belief filtering over natural-language observations, and offline RL
 (Actor-Critic, PPO, discrete SAC) trained on the belief state. The text
 classifier uses Voyage-3 embeddings, matching the paper's method section.
