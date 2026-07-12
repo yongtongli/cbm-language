@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from text_voyage import TextVoyage, TYPE_ORDER
 
 _DATASET = Path(__file__).resolve().parent.parent.parent / "data"
-DEFAULT_LABELED = str(_DATASET / "sg_labeled.csv")
+DEFAULT_LABELED = str(_DATASET / "sg_trajectories.csv")
 
 
 def load_labeled(path: Path):

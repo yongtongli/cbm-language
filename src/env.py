@@ -94,9 +94,9 @@ class SimEnv:
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _DATASET = _REPO_ROOT / "data"
-DEFAULT_LABELED = str(_DATASET / "sg_labeled.csv")
-DEFAULT_UNLABELED = str(_DATASET / "sg_labeled.csv")
-DEFAULT_EXPERT = str(_DATASET / "sg_expert.csv")
+DEFAULT_LABELED = str(_DATASET / "sg_trajectories.csv")
+DEFAULT_UNLABELED = str(_DATASET / "sg_trajectories.csv")
+DEFAULT_EXPERT = str(_DATASET / "sg_informative.csv")
 DEFAULT_VAGUE_POOL = str(_DATASET / "sg_vague.csv")
 # These match the outputs/ layout run_sg.sh writes when run from the repo root.
 DEFAULT_SVM_MODEL = str(_REPO_ROOT / "outputs/sg_svm/text_voyage_model.joblib")

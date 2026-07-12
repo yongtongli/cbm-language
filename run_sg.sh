@@ -17,8 +17,8 @@ if [[ -z "$VOYAGE_API_KEY" ]]; then
 fi
 
 DATA_DIR="data"
-SG_EXPERT="$DATA_DIR/sg_expert.csv"
-SG_LABELED="$DATA_DIR/sg_labeled.csv"
+SG_EXPERT="$DATA_DIR/sg_informative.csv"
+SG_LABELED="$DATA_DIR/sg_trajectories.csv"
 SG_VAGUE="$DATA_DIR/sg_vague.csv"
 SVM_OUT="outputs/sg_svm"
 DATA_OUT="outputs/sg_data"
