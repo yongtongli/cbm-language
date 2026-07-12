@@ -24,9 +24,9 @@ SVM_OUT="outputs/sg_svm"
 DATA_OUT="outputs/sg_data"
 
 if [ ! -f "$SG_EXPERT" ] || [ ! -f "$SG_LABELED" ] || [ ! -f "$SG_VAGUE" ]; then
-    python "$DATA_DIR/generate_sg_dataset.py"
-else
-    echo "SG dataset files already exist, skipping."
+    echo "ERROR: SG dataset files not found under $DATA_DIR/."
+    echo "       Download them from https://huggingface.co/datasets/lyt2026/cbm-language-dataset"
+    exit 1
 fi
 
 python src/train/train_text_classifier.py \
