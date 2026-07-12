@@ -35,19 +35,6 @@ bash run_sg.sh
 To reproduce the paper's figures/tables without retraining, use the checkpoints
 in `checkpoints/` directly with `src/eval/eval.py`.
 
-## Citation
-
-Manuscript under review; citation will be updated on publication.
-
-```bibtex
-@unpublished{anon2026cbm,
-  title  = {Condition-Based Maintenance with Language Models},
-  author = {[Author]},
-  note   = {Manuscript under review},
-  year   = {2026}
-}
-```
-
 ## License
 
 MIT.
