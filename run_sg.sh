@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # SG (steam-generator) synthetic benchmark pipeline
-# 9 runs: 3 algos (AC / PPO / SAC) x 3 language conditions (informative / vague / none)
+# 9 runs: 3 algos (AC / PPO / SAC) x 3 language conditions (informative / vague / none),
+# plus 3 additional AC runs at intermediate language-informativeness levels
+# (alpha = 0.75 / 0.5 / 0.25) for the alpha-sweep policy-map figure.
 #
 # Requires VOYAGE_API_KEY (the text classifier uses Voyage-3 embeddings).
 #
@@ -77,6 +79,19 @@ python src/train/train_sac.py --dataset "$VAGUE_DATA"  --outdir outputs/sg_sac_v
 
 echo "Training SAC (no language)..."
 python src/train/train_sac.py --dataset "$NOLANG_DATA" --outdir outputs/sg_sac_nolang
+
+for alpha in 0.75 0.5 0.25; do
+    echo "Generating alpha=${alpha} dataset..."
+    python src/train/generate_dataset.py --lang --lang_alpha "$alpha" $COMMON \
+        --expert_csv "$SG_EXPERT" --outdir "$DATA_OUT/alpha${alpha}"
+
+    echo "Training AC (alpha=${alpha})..."
+    python src/train/train_ac.py \
+        --dataset "$DATA_OUT/alpha${alpha}/dataset_lang.npz" \
+        --outdir  "outputs/sg_ac_alpha${alpha}"
+done
+
+python src/plots/plot_sg_alpha_sweep.py --algo ac --outdir figures
 
 EVAL_COMMON="--labeled_csv $SG_LABELED --expert_csv $SG_EXPERT --vague_csv $SG_VAGUE --svm_model $SVM_OUT/text_voyage_model.joblib --t_bel $SVM_OUT/t_bel_run.csv"
 TUNE_COMMON="--tune_thresholds --threshold_min 0.05 --threshold_max 0.95 --threshold_steps 19 --val_episodes 100"
