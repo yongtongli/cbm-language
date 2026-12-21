@@ -1,24 +1,23 @@
 """Offline discrete SAC for cost minimization.
 
-Loads a pre-generated dataset into a static replay buffer; no environment
-interaction during training. Q estimates expected cumulative cost, so the
-policy update minimizes (not maximizes) min(Q1,Q2) + alpha*logpi, with a
-behavior-cloning term added for offline stability. Alpha is auto-tuned toward
-a target entropy.
+The twin critics estimate cumulative cost, so the pessimistic aggregation is
+their maximum. The policy loss also includes behavior-cloning regularization.
+Use ``--double_q min`` to reproduce the earlier optimistic aggregation.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import argparse
 import csv
 import random
-import sys
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 from torch import optim
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from models import PolicyNet, QNet
 
 
@@ -31,9 +30,14 @@ def soft_update(target, source, tau):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--dataset", type=str, required=True, help="path to dataset .npz from generate_dataset.py"
+        "--dataset",
+        type=str,
+        required=True,
+        help="path to dataset .npz from generate_dataset.py",
     )
-    ap.add_argument("--train_steps", type=int, default=200_000, help="number of gradient steps")
+    ap.add_argument(
+        "--train_steps", type=int, default=200_000, help="number of gradient steps"
+    )
     ap.add_argument("--gamma", type=float, default=0.98)
     ap.add_argument("--soft_tau", type=float, default=0.01)
     ap.add_argument("--lr", type=float, default=3e-4)
@@ -47,6 +51,12 @@ def main():
         default=1.0,
         help="behavior-cloning regularization strength for offline SAC",
     )
+    ap.add_argument(
+        "--double_q",
+        choices=["max", "min"],
+        default="max",
+        help="twin-critic aggregation; max is pessimistic for costs",
+    )
     ap.add_argument("--hidden", type=int, default=128)
     ap.add_argument("--batch_size", type=int, default=128)
     ap.add_argument("--target_freq", type=int, default=500)
@@ -59,11 +69,12 @@ def main():
     random.seed(args.seed)
     torch.manual_seed(args.seed)
 
+    # ---- load dataset → flat transition list --------------------------------
     data = np.load(args.dataset)
-    obs = data["obs"]
-    actions = data["actions"]
-    costs = data["costs"]
-    next_obs = data["next_obs"]
+    obs = data["obs"]  # (N, H, obs_dim)
+    actions = data["actions"]  # (N, H)
+    costs = data["costs"]  # (N, H)
+    next_obs = data["next_obs"]  # (N, H, obs_dim)
     N, H, obs_dim = obs.shape
 
     obs_flat = obs.reshape(-1, obs_dim).astype(np.float32)
@@ -86,7 +97,9 @@ def main():
     opt_q1 = optim.Adam(q1.parameters(), lr=args.lr)
     opt_q2 = optim.Adam(q2.parameters(), lr=args.lr)
 
-    log_alpha = torch.tensor(np.log(args.alpha_init), dtype=torch.float32, requires_grad=True)
+    log_alpha = torch.tensor(
+        np.log(args.alpha_init), dtype=torch.float32, requires_grad=True
+    )
     opt_alpha = optim.Adam([log_alpha], lr=args.alpha_lr)
 
     outdir = Path(args.outdir)
@@ -97,6 +110,7 @@ def main():
         w = csv.writer(fh)
         w.writerow(["step", "q_loss", "pi_loss", "bc_loss", "entropy", "alpha"])
 
+        agg = torch.max if args.double_q == "max" else torch.min
         for step in range(1, args.train_steps + 1):
             batch = random.sample(replay, args.batch_size)
             xb = torch.tensor(np.array([t[0] for t in batch]), dtype=torch.float32)
@@ -105,12 +119,13 @@ def main():
             xb2 = torch.tensor(np.array([t[3] for t in batch]), dtype=torch.float32)
             alpha = log_alpha.exp().detach().clamp(min=args.alpha_min)
 
+            # ---- Q update (cost minimization) --------------------------------
             with torch.no_grad():
                 next_logits = policy(xb2)
                 next_logp = F.log_softmax(next_logits, dim=1)
                 next_prob = next_logp.exp()
-                min_q_next = torch.min(q1_tgt(xb2), q2_tgt(xb2))
-                v_next = (next_prob * (min_q_next + alpha * next_logp)).sum(1)
+                q_next = agg(q1_tgt(xb2), q2_tgt(xb2))
+                v_next = (next_prob * (q_next + alpha * next_logp)).sum(1)
                 target_q = cb + args.gamma * v_next
 
             q1_sa = q1(xb).gather(1, ab.unsqueeze(1)).squeeze(1)
@@ -124,11 +139,12 @@ def main():
             opt_q1.step()
             opt_q2.step()
 
+            # ---- policy update ----------------------------------------------
             logits_cur = policy(xb)
             logp_cur = F.log_softmax(logits_cur, dim=1)
             prob_cur = logp_cur.exp()
-            min_q_cur = torch.min(q1(xb), q2(xb)).detach()
-            sac_pi_loss = (prob_cur * (min_q_cur + alpha * logp_cur)).sum(1).mean()
+            q_cur = agg(q1(xb), q2(xb)).detach()
+            sac_pi_loss = (prob_cur * (q_cur + alpha * logp_cur)).sum(1).mean()
             bc_loss = F.cross_entropy(logits_cur, ab)
             pi_loss = sac_pi_loss + args.bc_coef * bc_loss
             opt_pi.zero_grad()
@@ -136,6 +152,7 @@ def main():
             torch.nn.utils.clip_grad_norm_(policy.parameters(), 1.0)
             opt_pi.step()
 
+            # ---- alpha update -----------------------------------------------
             entropy_batch = -(prob_cur.detach() * logp_cur.detach()).sum(1)
             alpha_loss = (log_alpha * (entropy_batch - args.target_entropy)).mean()
             opt_alpha.zero_grad()

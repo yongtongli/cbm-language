@@ -14,14 +14,20 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env import load_env_and_model, BeliefEnv, DEFAULT_LABELED, DEFAULT_EXPERT, DEFAULT_VAGUE_POOL
+from env import (
+    load_env_and_model,
+    BeliefEnv,
+    DEFAULT_LABELED,
+    DEFAULT_EXPERT,
+    DEFAULT_VAGUE_POOL,
+)
 
 # Run from the repo root after run_sg.sh so these match its outputs/ layout.
 SG_LABELED = DEFAULT_LABELED
 SG_EXPERT = DEFAULT_EXPERT
 SG_VAGUE = DEFAULT_VAGUE_POOL
-SVM_MODEL = "outputs/sg_svm/text_voyage_model.joblib"
-T_BEL = "outputs/sg_svm/t_bel_run.csv"
+EMISSION_MODEL = "outputs/sg_model/student_em.joblib"
+T_BEL = "outputs/sg_model/t_bel.csv"
 
 CONDITIONS = ["Informative\nlanguage", "Vague\nlanguage", "No\nlanguage"]
 COND_KEYS = ["lang", "vague", "nolang"]
@@ -34,7 +40,7 @@ def make_env(cond: str, seed: int) -> BeliefEnv:
     raw_env, text_model, t_bel, class_prior = load_env_and_model(
         labeled_csv=SG_LABELED,
         expert_csv=expert_csv,
-        svm_model=SVM_MODEL,
+        emission_model=EMISSION_MODEL,
         t_bel_csv=T_BEL,
         seed=seed,
     )
@@ -83,7 +89,10 @@ def main():
     ap.add_argument("--outdir", type=str, default="figures")
     args = ap.parse_args()
 
-    values = [matching_rate(c, args.n_episodes, args.max_horizon, args.seed) for c in COND_KEYS]
+    values = [
+        matching_rate(c, args.n_episodes, args.max_horizon, args.seed)
+        for c in COND_KEYS
+    ]
 
     out = Path(args.outdir) / "sg_belief_accuracy.png"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -98,7 +107,9 @@ def main():
 
     fig, ax = plt.subplots(figsize=(6.8, 3.6))
     x = np.arange(len(CONDITIONS))
-    bars = ax.bar(x, values, color=COLORS, width=0.58, edgecolor="#222222", linewidth=0.7)
+    bars = ax.bar(
+        x, values, color=COLORS, width=0.58, edgecolor="#222222", linewidth=0.7
+    )
 
     ax.set_ylim(0, 100)
     ax.set_ylabel("Belief-state matching rate (%)", fontsize=12)

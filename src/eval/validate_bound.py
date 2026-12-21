@@ -1,252 +1,151 @@
-"""Empirically validate the POMDP-to-MDP value bound: fix b = e_i, vary classifier error eps.
+"""Bound validation for the Case I noise sweep (Figure 6).
 
-LHS = |V^pi(eps) - V^pi(0)| (Monte Carlo estimate)
-RHS = gamma * sp(V*_MDP) / (1-gamma) * eps (theoretical bound)
+Plots the empirical value gap V^pi_eps(e_1) - V*_MDP(1) of the AC policies of the report-noise
+sweep (mean and std over training seeds).  The printed table also gives the observation-error
+term of the POMDP-to-MDP value bound, gamma A / (1 - gamma) * eps(theta_eps),
+where A is computed from the fully observed SG MDP and eps(theta_eps) is the attribution error
+of the noisy observation model p_eps(z|s) = (1 - eps) p(z|s) + eps mean_{j<K} p(z|j), evaluated
+on the SG expert pool (reports of state s are drawn from pool s with probability 1 - eps and
+from a uniformly chosen non-failure pool otherwise).
+
+    python src/eval/validate_bound.py --outdir outputs/sg_plots
 """
 
-import argparse
 import sys
 from pathlib import Path
 
-import numpy as np
-import torch
-import matplotlib.pyplot as plt
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env import (
-    load_env_and_model,
-    BeliefEnv,
-    normalize_prob,
-    DEFAULT_LABELED,
-    DEFAULT_EXPERT,
-    DEFAULT_SVM_MODEL,
-    DEFAULT_T_BEL,
-)
-from models import PolicyNet
+import argparse
+import contextlib
+import glob
+import io
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from env import load_env_and_model, load_text_model, load_text_pools_from_expert
+
+K = 4
 
 
-def mdp_value_iteration(t_run, c_maintenance, c_failure, gamma, tol=1e-9):
-    C = np.zeros((4, 2), dtype=np.float64)
-    C[:, 1] = c_maintenance
-    C[3, 0] = c_failure
-
-    T = np.zeros((2, 4, 4), dtype=np.float64)
-    T[0] = t_run.astype(np.float64)
-    T[1] = np.zeros((4, 4))
-    T[1][:, 0] = 1.0
-
-    V = np.zeros(4, dtype=np.float64)
-    for _ in range(100_000):
-        Q = C + gamma * np.einsum("aij,j->ia", T, V)
-        V_new = Q.min(axis=1)
-        if np.max(np.abs(V_new - V)) < tol:
-            V = V_new
-            break
-        V = V_new
-
-    pi = Q.argmin(axis=1)
-    return V, pi, Q
-
-
-class NoisyBeliefEnv:
-    """Wraps BeliefEnv and injects eps-noise into the classifier."""
-
-    def __init__(self, belief_env: BeliefEnv, eps: float, rng: np.random.Generator):
-        self._benv = belief_env
-        self.eps = float(eps)
-        self._rng = rng
-
-    def _noisy_predict_proba(self, text: str) -> np.ndarray:
-        if self._rng.random() < self.eps:
-            return np.ones(4, dtype=np.float32) / 4.0
-        p = self._benv.text_model.predict_proba(text)
-        lik = np.array([p["type1"], p["type2"], p["type3"], p["type4"]], dtype=np.float32)
-        prior = self._benv._class_prior
-        lik_corrected = lik / np.clip(prior, 1e-6, None)
-        lik_corrected = np.clip(lik_corrected, 1e-6, None)
-        return lik_corrected / lik_corrected.sum()
-
-    def _belief_step_noisy(self, b, action, next_text):
-        t_bel = self._benv._t_bel_episode
-        if action == 0:
-            b_pred = t_bel.T @ b
-            if self._benv.use_language:
-                lik = self._noisy_predict_proba(next_text)
-                b_next = normalize_prob(b_pred * lik)
+def advantage_constant(t_run, c_m, c_f, gamma, iters=5000):
+    """A = max_{s,a} [Q*(s,a) - V*(s)] of the fully observed MDP (failure: cost c_f, restored)."""
+    V = np.zeros(K)
+    for _ in range(iters):
+        Q = np.zeros((K, 2))
+        for s in range(K):
+            if s == K - 1:
+                Q[s, :] = c_f + gamma * V[0]
             else:
-                b_next = b_pred
-        else:
-            b_next = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32)
-        return b_next
-
-    def reset_with_belief(self, init_state: int, init_belief: np.ndarray):
-        self._benv.env.state = int(init_state)
-        _, obs_text = self._benv.env.reset(init_state=init_state)
-        self._benv.b = init_belief.copy().astype(np.float32)
-        self._benv.tau = 0
-        return self._make_obs()
-
-    def step(self, action: int):
-        next_state, next_text, cost, _ = self._benv.env.step(action)
-        b_new = self._belief_step_noisy(self._benv.b, action, next_text)
-        self._benv.b = b_new
-        self._benv.tau = self._benv._tau_step(self._benv.tau, action, next_state, cost)
-        return self._make_obs(), float(cost), next_state
-
-    def _make_obs(self):
-        obs = self._benv.b.copy()
-        if self._benv.use_tau:
-            tau_norm = min(self._benv.tau, self._benv.tau_max) / self._benv.tau_max
-            return np.append(obs, tau_norm).astype(np.float32)
-        return obs.astype(np.float32)
+                Q[s, 0] = gamma * t_run[s] @ V
+                Q[s, 1] = c_m + gamma * V[0]
+        V = Q.min(1)
+    return float((Q - V[:, None]).max()), Q
 
 
-@torch.no_grad()
-def estimate_value(
-    noisy_env: NoisyBeliefEnv,
-    model,
-    init_state: int,
-    init_belief: np.ndarray,
-    gamma: float,
-    horizon: int = 500,
-    n_episodes: int = 200,
-) -> float:
-    returns = []
-    for _ in range(n_episodes):
-        obs = noisy_env.reset_with_belief(init_state, init_belief)
-        ep_return = 0.0
-        discount = 1.0
-        for _ in range(horizon):
-            x = torch.tensor(obs, dtype=torch.float32).unsqueeze(0)
-            out = model(x)
-            action = int(out.argmax(1).item())
-            obs, cost, _ = noisy_env.step(action)
-            ep_return += discount * cost
-            discount *= gamma
-        returns.append(ep_return)
-    return float(np.mean(returns))
+def mdp_value(t_run, c_m, c_f, gamma, horizon=200):
+    """Optimal expected discounted cost of the fully observed MDP over the evaluation horizon."""
+    V = np.zeros(K)
+    for _ in range(horizon):
+        Q = np.zeros((K, 2))
+        for s in range(K):
+            if s == K - 1:
+                Q[s, :] = c_f + gamma * V[0]
+            else:
+                Q[s, 0] = gamma * t_run[s] @ V
+                Q[s, 1] = c_m + gamma * V[0]
+        V = Q.min(1)
+    return V
 
 
-def theoretical_bound_A(eps, gamma, sp_V):
-    return gamma * sp_V / (1 - gamma) * eps
+def attribution_error(tm, pools, eps):
+    """max_s E[1 - r_eps(s|z)] with z ~ p_eps(.|s), r_eps the uniform-prior posterior of the
+    mixture model over the non-failure states."""
+    post = {}
+    for j in range(K - 1):
+        ll = tm.log_likelihood_batch(pools[j])[:, : K - 1]
+        lik = np.exp(ll - ll.max(1, keepdims=True))
+        lik = (1 - eps) * lik + eps * lik.mean(1, keepdims=True)
+        post[j] = lik / lik.sum(1, keepdims=True)
+    errs = []
+    for s in range(K - 1):
+        own = np.mean(1 - post[s][:, s])
+        other = np.mean([np.mean(1 - post[j][:, s]) for j in range(K - 1)])
+        errs.append((1 - eps) * own + eps * other)
+    return float(max(errs))
 
 
-def run_experiment_A(args):
-    print("Loading environment and model …")
-    env, tmodel, t_bel, class_prior = load_env_and_model(
-        labeled_csv=args.labeled_csv,
-        expert_csv=args.expert_csv,
-        svm_model=args.svm_model,
-        t_bel_csv=args.t_bel_csv,
-        seed=0,
-        c_maintenance=args.c_maintenance,
-        c_failure=args.c_failure,
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gamma", type=float, default=0.98)
+    ap.add_argument("--labeled_csv", default="data/sg_trajectories.csv")
+    ap.add_argument("--expert_csv", default="data/sg_informative.csv")
+    ap.add_argument("--emission_model", default="outputs/sg_model/student_em.joblib")
+    ap.add_argument("--t_bel", default="outputs/sg_model/t_bel.csv")
+    ap.add_argument("--rnoise_dir", default="outputs/sg_rnoise")
+    ap.add_argument("--outdir", default="outputs/sg_plots")
+    a = ap.parse_args()
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        raw, _, _, _ = load_env_and_model(
+            labeled_csv=a.labeled_csv,
+            expert_csv=a.expert_csv,
+            emission_model=a.emission_model,
+            t_bel_csv=a.t_bel,
+        )
+    A, Q = advantage_constant(raw.t_run, raw.c_maintenance, raw.c_failure, a.gamma)
+    tm = load_text_model(a.emission_model)
+    pools = load_text_pools_from_expert(Path(a.expert_csv))
+
+    result_files = glob.glob(f"{a.rnoise_dir}/eval_e*_s*.csv")
+    if not result_files:
+        raise FileNotFoundError(f"no noise-sweep results found in {a.rnoise_dir}")
+    df = pd.concat([pd.read_csv(path) for path in result_files], ignore_index=True)
+    df = df[
+        np.isclose(df.eps * 10, np.round(df.eps * 10))
+    ]  # uniform grid 0, 0.1, ..., 1
+    v_mdp = mdp_value(raw.t_run, raw.c_maintenance, raw.c_failure, a.gamma)[0]
+    df = df.assign(gap=lambda d: d.v_b0 - v_mdp)  # V^pi_eps(b_0) - V*_MDP(1), b_0 = e_1
+    g = df.groupby("eps").gap.agg(["mean", "std"]).reset_index()
+    eps_grid = g.eps.values
+    attr = np.array([attribution_error(tm, pools, e) for e in eps_grid])
+    rhs = a.gamma * A / (1 - a.gamma) * attr
+    print(
+        f"A = {A:.1f}; V*_MDP(1) = {v_mdp:.1f}; attribution error at eps = 0: {attr[0]:.4f}"
+    )
+    print(
+        pd.DataFrame(
+            {
+                "eps": eps_grid,
+                "gap": g["mean"].round(1),
+                "gap_sd": g["std"].round(1),
+                "bound_term": rhs.round(0),
+            }
+        ).to_string(index=False)
     )
 
-    belief_env = BeliefEnv(
-        env=env,
-        text_model=tmodel,
-        use_language=True,
-        t_bel_run=t_bel,
-        class_prior=class_prior,
-        eval_mode=True,
-        use_tau=True,
-        tau_max=80,
-    )
-
-    obs_dim = belief_env.obs_dim
-    model = PolicyNet(obs_dim, 2)
-    model.load_state_dict(torch.load(args.ckpt, map_location="cpu"))
-    model.eval()
-
-    V_mdp, pi_mdp, Q_mdp = mdp_value_iteration(
-        env.t_run, args.c_maintenance, args.c_failure, args.gamma
-    )
-    print(f"V*_MDP = {np.round(V_mdp, 2)},  optimal actions = {pi_mdp}")
-
-    sp_V = float(V_mdp.max() - V_mdp.min())
-    K_b = float(
-        np.max([(Q_mdp[:, a].max() - Q_mdp[:, a].min()) / 2 for a in range(Q_mdp.shape[1])])
-    )
-    print(f"sp(V*_MDP) = {sp_V:.4f},  K_b = {K_b:.4f}")
-
-    gamma = args.gamma
-    state_i = args.state_i
-    e_i = np.zeros(4, dtype=np.float32)
-    e_i[state_i] = 1.0
-    eps_grid = np.linspace(0.0, 0.5, args.n_eps)
-
-    outdir = Path(args.outdir)
-    outdir.mkdir(parents=True, exist_ok=True)
-
-    print("\n=== Experiment A: vary eps, b = e_i ===")
-    noisy0 = NoisyBeliefEnv(belief_env, 0.0, np.random.default_rng(args.seed))
-    v_pi_0 = estimate_value(noisy0, model, state_i, e_i, gamma, args.horizon, args.n_episodes)
-    print(f"  V^pi(eps=0) = {v_pi_0:.4f}")
-
-    lhs_A, rhs_A = [], []
-    for eps in eps_grid:
-        noisy = NoisyBeliefEnv(belief_env, eps, np.random.default_rng(args.seed))
-        v_pi = estimate_value(noisy, model, state_i, e_i, gamma, args.horizon, args.n_episodes)
-        lhs = abs(v_pi - v_pi_0)
-        rhs = theoretical_bound_A(eps, gamma, sp_V)
-        lhs_A.append(lhs)
-        rhs_A.append(rhs)
-        status = "OK" if lhs <= rhs else "VIOLATED"
-        print(f"  eps={eps:.2f}  V^pi={v_pi:.4f}  LHS={lhs:.4f}  RHS={rhs:.4f}  {status}")
-
-    lhs_A = np.array(lhs_A)
-    rhs_A = np.array(rhs_A)
-
-    npz_path = outdir / "bound_validation.npz"
-    np.savez(npz_path, eps_grid=eps_grid, lhs_A=lhs_A, rhs_A=rhs_A, V_mdp=V_mdp, sp_V=sp_V, K_b=K_b)
-    print(f"\nData saved to {npz_path}")
-
-    fig, ax = plt.subplots(figsize=(6, 4))
-    ax.set_title(
-        f"Theorem validation — Exp A  "
-        f"(state $s_{{{state_i+1}}}$, $\\gamma={gamma}$, {args.algo.upper()})",
-        fontsize=11,
-    )
-    ax.plot(
+    fig, ax1 = plt.subplots(figsize=(7, 4.5))
+    ax1.plot(
         eps_grid,
-        lhs_A,
+        g["mean"],
         "o-",
-        color="tab:blue",
-        linewidth=1.8,
-        label=r"Empirical $|V^\pi(\varepsilon) - V^\pi(0)|$",
+        color="#2166ac",
+        linewidth=2.2,
+        markersize=6,
+        zorder=3,
     )
-    ax.set_xlabel(r"Classifier error rate $\varepsilon$", fontsize=12)
-    ax.set_ylabel(r"$|V^\pi(\varepsilon) - V^\pi(0)|$", fontsize=12)
-    ax.set_ylim(bottom=0)
-    ax.legend(fontsize=10)
-    ax.grid(alpha=0.3)
+    ax1.set_ylabel(r"$V^\pi(b_0)-V^*_{\mathrm{MDP}}(1)$", fontsize=12)
+    ax1.set_ylim(bottom=0)
+    ax1.set_xlabel(r"Report-noise probability $\rho$", fontsize=12)
+    ax1.spines[["top", "right"]].set_visible(False)
+    ax1.grid(linestyle=":", alpha=0.4, zorder=0)
     plt.tight_layout()
-
-    fig_path = outdir / "bound_validation.png"
-    plt.savefig(fig_path, dpi=150)
-    print(f"Figure saved to {fig_path}")
-    plt.show()
+    out = Path(a.outdir) / "bound_validation.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(out, dpi=200, bbox_inches="tight")
+    print(f"saved {out}")
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--ckpt", required=True)
-    p.add_argument("--algo", default="ac", choices=["ac", "ppo", "sac"])
-    p.add_argument(
-        "--state_i", type=int, default=1, help="Which simplex vertex e_i to use (0-indexed)"
-    )
-    p.add_argument("--gamma", type=float, default=0.97)
-    p.add_argument("--c_maintenance", type=float, default=100.0)
-    p.add_argument("--c_failure", type=float, default=500.0)
-    p.add_argument("--horizon", type=int, default=500)
-    p.add_argument("--n_episodes", type=int, default=200)
-    p.add_argument("--n_eps", type=int, default=11, help="Number of eps grid points in [0, 0.5]")
-    p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--outdir", default="outputs/bound_validation")
-    p.add_argument("--labeled_csv", default=DEFAULT_LABELED)
-    p.add_argument("--expert_csv", default=DEFAULT_EXPERT)
-    p.add_argument("--svm_model", default=DEFAULT_SVM_MODEL)
-    p.add_argument("--t_bel_csv", default=DEFAULT_T_BEL)
-    args = p.parse_args()
-    run_experiment_A(args)
+    main()

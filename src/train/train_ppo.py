@@ -1,21 +1,16 @@
-"""Offline PPO for cost minimization.
+"""Offline PPO for cost minimization using stored behavior probabilities."""
 
-Loads a pre-generated dataset (generate_dataset.py) and uses the stored
-behavior log-probs for the importance ratio. Objective minimizes
-max(r*adv, clip(r, 1+/-eps)*adv), the cost-minimization dual of reward PPO.
-"""
-
-import argparse
-import csv
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import argparse
+import csv
+
 import numpy as np
 import torch
-import torch.nn.functional as F
 from torch import optim
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from models import PolicyNet, ValueNet
 
 
@@ -76,7 +71,9 @@ def ppo_update(
 
             surr1 = ratio * adv[mb]
             surr2 = ratio.clamp(1 - clip_eps, 1 + clip_eps) * adv[mb]
-            pi_loss = torch.max(surr1, surr2).mean() - entropy_coef * dist.entropy().mean()
+            pi_loss = (
+                torch.max(surr1, surr2).mean() - entropy_coef * dist.entropy().mean()
+            )
 
             v_pred = vnet(states[mb])
             v_clipped = old_vals[mb] + (v_pred - old_vals[mb]).clamp(-clip_vf, clip_vf)
@@ -106,7 +103,11 @@ def ppo_update(
             if kl_approx > target_kl:
                 return pi_loss_sum / updates, v_loss_sum / updates, ent_sum / updates
 
-    return pi_loss_sum / max(updates, 1), v_loss_sum / max(updates, 1), ent_sum / max(updates, 1)
+    return (
+        pi_loss_sum / max(updates, 1),
+        v_loss_sum / max(updates, 1),
+        ent_sum / max(updates, 1),
+    )
 
 
 def build_epoch_batch(
@@ -116,7 +117,9 @@ def build_epoch_batch(
     obs_batches, act_batches, old_logp_batches = [], [], []
     adv_batches, ret_batches, old_val_batches = [], [], []
 
-    for obs_np, act_np, cost_np, logp_np in zip(obs_data, act_data, cost_data, logp_b_data):
+    for obs_np, act_np, cost_np, logp_np in zip(
+        obs_data, act_data, cost_data, logp_b_data
+    ):
         obs_seq = torch.tensor(obs_np, dtype=torch.float32)
         act_seq = torch.tensor(act_np, dtype=torch.long)
         cost_seq = torch.tensor(cost_np, dtype=torch.float32)
@@ -124,7 +127,7 @@ def build_epoch_batch(
         c_scaled = cost_seq / max(cost_scale, 1e-8)
 
         with torch.no_grad():
-            vals = vnet(obs_seq)
+            vals = vnet(obs_seq).squeeze(-1)
             adv, returns = compute_gae(c_scaled, vals, 0.0, gamma, gae_lambda)
 
         obs_batches.append(obs_seq)
@@ -147,9 +150,14 @@ def build_epoch_batch(
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--dataset", type=str, required=True, help="path to dataset .npz from generate_dataset.py"
+        "--dataset",
+        type=str,
+        required=True,
+        help="path to dataset .npz from generate_dataset.py",
     )
-    ap.add_argument("--epochs", type=int, default=10, help="number of full passes over the dataset")
+    ap.add_argument(
+        "--epochs", type=int, default=10, help="number of full passes over the dataset"
+    )
     ap.add_argument("--gamma", type=float, default=0.98)
     ap.add_argument("--gae_lambda", type=float, default=0.95)
     ap.add_argument("--clip_eps", type=float, default=0.2)
@@ -169,11 +177,12 @@ def main():
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
 
+    # ---- load dataset -------------------------------------------------------
     data = np.load(args.dataset)
-    obs_data = data["obs"]
-    act_data = data["actions"]
-    cost_data = data["costs"]
-    logp_b_data = data["logp_b"]
+    obs_data = data["obs"]  # (N, H, obs_dim)
+    act_data = data["actions"]  # (N, H)
+    cost_data = data["costs"]  # (N, H)
+    logp_b_data = data["logp_b"]  # (N, H)  behavior log-probs
     N, H, obs_dim = obs_data.shape
     print(f"Loaded dataset: {N} episodes × {H} steps, obs_dim={obs_dim}")
 
@@ -217,7 +226,15 @@ def main():
             )
             update_global += 1
             mc = float(cost_data.mean())
-            w.writerow([update_global, round(mc, 4), round(pi_l, 6), round(v_l, 6), round(ent, 4)])
+            w.writerow(
+                [
+                    update_global,
+                    round(mc, 4),
+                    round(pi_l, 6),
+                    round(v_l, 6),
+                    round(ent, 4),
+                ]
+            )
 
             print(
                 f"[PPO offline] epoch={epoch + 1}/{args.epochs}  "

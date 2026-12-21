@@ -21,11 +21,11 @@ class PolicyNet(_MLP):
     """Outputs action logits. Use argmax for greedy, Categorical for stochastic."""
 
     def init_run_bias(self, run_logit: float = 2.0):
-        """Bias the output layer toward action 0 (run) so training doesn't collapse to always-maintain."""
+        """Bias the output layer toward action 0 by ``2 * run_logit`` logits."""
         with torch.no_grad():
-            last = self.net[-1]
-            last.bias[0] += run_logit
-            last.bias[1] -= run_logit
+            last = self.net[-1]  # final Linear layer
+            last.bias[0] += run_logit  # boost run (action 0)
+            last.bias[1] -= run_logit  # suppress maintain (action 1)
 
 
 class QNet(_MLP):

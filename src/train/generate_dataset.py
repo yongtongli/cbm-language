@@ -1,29 +1,42 @@
-"""Generate offline RL datasets by rolling out BeliefEnv under a mixed behavior policy.
+"""
+Offline dataset generation for belief-RL.
 
-Behavior policy: random action w.p. eps_behavior, otherwise a threshold rule
-(maintain if P(degraded) > delta), with delta resampled each episode from
-Uniform(delta_lo, delta_hi) for belief-space coverage. Behavior log-probs are
-saved for PPO's importance ratio.
+Runs BeliefEnv with a mixed behavior policy (random + stochastic threshold)
+and saves belief-state trajectories to disk.  Training scripts load this
+fixed dataset instead of interacting with the environment.
 
-Writes data/dataset_{lang|nolang}.npz with obs/actions/costs/next_obs/logp_b,
-each shaped (N episodes, H steps, ...).
+Behavior policy
+---------------
+With probability eps_behavior, take a uniform-random action (coverage).
+Otherwise, use a threshold rule: maintain if P(degraded) = b[2]+b[3] > delta,
+where delta is drawn once per episode from Uniform(delta_lo, delta_hi).
+Varying delta across episodes ensures the dataset contains maintenance
+demonstrations across a wide range of belief states, improving coverage
+for offline RL.
+The behavior log-probability is stored so that PPO's importance ratio is
+well-defined at training time.
+
+Output: data/dataset_{lang|nolang}.npz  with arrays
+    obs       (N, H, obs_dim)  float32  — belief states fed to policy
+    actions   (N, H)           int32
+    costs     (N, H)           float32
+    next_obs  (N, H, obs_dim)  float32
+    logp_b    (N, H)           float32  — log π_behavior(a|s)
+
+Usage
+-----
+    python generate_dataset.py --lang --episodes 3000 --outdir data/
+    python generate_dataset.py        --episodes 3000 --outdir data/
 """
 
-import argparse
 import sys
-import numpy as np
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env import (
-    BeliefEnv,
-    load_env_and_model,
-    DEFAULT_LABELED,
-    DEFAULT_EXPERT,
-    DEFAULT_VAGUE_POOL,
-    DEFAULT_SVM_MODEL,
-    DEFAULT_T_BEL,
-)
+import argparse
+import numpy as np
+
+from env import BeliefEnv, DEFAULT_EXPERT, DEFAULT_VAGUE_POOL, load_env_and_model
 
 
 def behavior_action(obs: np.ndarray, eps: float, threshold: float):
@@ -46,9 +59,15 @@ def behavior_action(obs: np.ndarray, eps: float, threshold: float):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lang", action="store_true", help="use language (SVM) belief updates")
     ap.add_argument(
-        "--vague", action="store_true", help="use vague text pool instead of expert pool"
+        "--lang",
+        action="store_true",
+        help="use generative language-emission belief updates",
+    )
+    ap.add_argument(
+        "--vague",
+        action="store_true",
+        help="use vague text pool instead of expert pool",
     )
     ap.add_argument("--episodes", type=int, default=3000)
     ap.add_argument("--horizon", type=int, default=200)
@@ -65,12 +84,27 @@ def main():
         help="lower bound of per-episode threshold Uniform(delta_lo, delta_hi)",
     )
     ap.add_argument(
-        "--delta_hi", type=float, default=0.5, help="upper bound of per-episode threshold"
+        "--delta_hi",
+        type=float,
+        default=0.5,
+        help="upper bound of per-episode threshold",
     )
     ap.add_argument("--use_tau", action="store_true", default=True)
     ap.add_argument("--no_use_tau", action="store_false", dest="use_tau")
     ap.add_argument("--tau_max", type=int, default=80)
     ap.add_argument("--lang_alpha", type=float, default=1.0)
+    ap.add_argument(
+        "--report_noise",
+        type=float,
+        default=0.0,
+        help="probability that a report is drawn independently of the state",
+    )
+    ap.add_argument(
+        "--obs_noise",
+        type=float,
+        default=0.0,
+        help="probability that a report's likelihood is replaced by the uniform one",
+    )
     ap.add_argument("--c_maintenance", type=float, default=100.0)
     ap.add_argument("--c_failure", type=float, default=500.0)
     ap.add_argument("--seed", type=int, default=42)
@@ -82,11 +116,26 @@ def main():
         help="override labeled CSV for T_sim/T_bel (default: env.py DEFAULT_LABELED)",
     )
     ap.add_argument(
-        "--expert_csv", type=str, default=None, help="override informative text pool CSV"
+        "--expert_csv",
+        type=str,
+        default=None,
+        help="override informative text pool CSV",
     )
-    ap.add_argument("--vague_csv", type=str, default=None, help="override vague text pool CSV")
-    ap.add_argument("--svm_model", type=str, default=None, help="override SVM model path")
+    ap.add_argument(
+        "--vague_csv", type=str, default=None, help="override vague text pool CSV"
+    )
+    ap.add_argument(
+        "--emission_model",
+        type=str,
+        default=None,
+        help="override generative text-emission model path",
+    )
     ap.add_argument("--t_bel", type=str, default=None, help="override T_bel CSV path")
+    ap.add_argument(
+        "--allow_partial_pool",
+        action="store_true",
+        help="smoke tests only: drop rollout texts missing from the embedding cache",
+    )
     ap.add_argument(
         "--rand_init",
         action="store_true",
@@ -100,25 +149,31 @@ def main():
     default_expert = args.expert_csv if args.expert_csv else DEFAULT_EXPERT
     expert_csv = default_vague if args.vague else default_expert
 
-    load_kwargs = dict(seed=args.seed, c_maintenance=args.c_maintenance, c_failure=args.c_failure)
+    load_kwargs = dict(
+        seed=args.seed,
+        c_maintenance=args.c_maintenance,
+        c_failure=args.c_failure,
+        allow_partial_pool=args.allow_partial_pool,
+    )
     if args.labeled_csv:
         load_kwargs["labeled_csv"] = args.labeled_csv
-    if args.svm_model:
-        load_kwargs["svm_model"] = args.svm_model
+    if args.emission_model:
+        load_kwargs["emission_model"] = args.emission_model
     if args.t_bel:
         load_kwargs["t_bel_csv"] = args.t_bel
-    raw_env, text_model, t_bel, class_prior = load_env_and_model(
+    raw_env, text_model, t_bel, _ = load_env_and_model(
         expert_csv=expert_csv, **load_kwargs
     )
+    raw_env.report_noise = args.report_noise
     env = BeliefEnv(
         raw_env,
         text_model,
         use_language=(args.lang or args.vague),
         t_bel_run=t_bel,
-        class_prior=class_prior,
         use_tau=args.use_tau,
         tau_max=args.tau_max,
         lang_alpha=args.lang_alpha,
+        obs_noise=args.obs_noise,
         eval_mode=True,
     )  # fixed T_bel (mean), no Thompson sampling
 
@@ -132,15 +187,10 @@ def main():
 
     for ep in range(N):
         threshold = np.random.uniform(args.delta_lo, args.delta_hi)
-        if args.rand_init:
-            init_state = np.random.choice(4, p=[0.5, 0.3, 0.15, 0.05])
-            env.env.state = int(init_state)
-            env.b = np.zeros(4, dtype=np.float32)
-            env.b[init_state] = 1.0
-            env.tau = 0
-            obs = env._obs()
-        else:
-            obs = env.reset()
+        init_state = (
+            int(np.random.choice(4, p=[0.5, 0.3, 0.15, 0.05])) if args.rand_init else 0
+        )
+        obs = env.reset(init_state=init_state)
         for t in range(H):
             action, logp = behavior_action(obs, args.eps_behavior, threshold)
             obs_next, cost, _ = env.step(action)

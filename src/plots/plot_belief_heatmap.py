@@ -1,29 +1,39 @@
-"""Belief-state heatmap over time for informative/vague/no-language, side by side.
+"""
+Belief state heatmap over time — SG language condition comparison.
 
-All three panels share a seed (same underlying state + text trajectory), so
-differences come purely from language quality.
+4 rows (s1..s4) x T columns (time steps), color = belief probability.
+Red line = true hidden state.
+Three panels side by side: informative / vague / no language.
+
+All three share the same simulator seed and therefore the same state trajectory;
+each language condition draws reports from its own text pool.
+
+Usage:
+    python plot_belief_heatmap.py
+    python plot_belief_heatmap.py --seed 7
+    python plot_belief_heatmap.py --n_episodes 5
 """
 
 from __future__ import annotations
 
-import argparse
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import argparse
 
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 from matplotlib.colors import LinearSegmentedColormap
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env import load_env_and_model, BeliefEnv, DEFAULT_LABELED, DEFAULT_EXPERT, DEFAULT_VAGUE_POOL
+from env import load_env_and_model, BeliefEnv
 
-# Run from the repo root after run_sg.sh so these match its outputs/ layout.
-SG_LABELED = DEFAULT_LABELED
-SG_EXPERT = DEFAULT_EXPERT
-SG_VAGUE = DEFAULT_VAGUE_POOL
-SVM_MODEL = "outputs/sg_svm/text_voyage_model.joblib"
-T_BEL = "outputs/sg_svm/t_bel_run.csv"
+SG_LABELED = "data/sg_trajectories.csv"
+SG_EXPERT = "data/sg_informative.csv"
+SG_VAGUE = "data/sg_vague.csv"
+EMISSION_MODEL = "outputs/sg_model/student_em.joblib"
+T_BEL = "outputs/sg_model/t_bel.csv"
 
 STATE_LABELS = [r"$s_1$ healthy", r"$s_2$ degrading", r"$s_3$ issue", r"$s_4$ failure"]
 COND_TITLES = ["Informative", "Vague", "No language"]
@@ -38,7 +48,7 @@ def make_env(cond: str, seed: int) -> BeliefEnv:
     raw_env, text_model, t_bel, class_prior = load_env_and_model(
         labeled_csv=SG_LABELED,
         expert_csv=expert_csv,
-        svm_model=SVM_MODEL,
+        emission_model=EMISSION_MODEL,
         t_bel_csv=T_BEL,
         seed=seed,
     )
@@ -82,13 +92,23 @@ def collect(seed: int, max_horizon: int):
     return results
 
 
-def plot_panel(ax, beliefs: np.ndarray, true_states: np.ndarray, title: str, show_yticks: bool):
+def plot_panel(
+    ax, beliefs: np.ndarray, true_states: np.ndarray, title: str, show_yticks: bool
+):
     data = beliefs.T  # 4 × T
     T = data.shape[1]
     im = ax.imshow(
-        data, aspect="auto", origin="upper", cmap=CMAP, vmin=0.0, vmax=1.0, interpolation="nearest"
+        data,
+        aspect="auto",
+        origin="upper",
+        cmap=CMAP,
+        vmin=0.0,
+        vmax=1.0,
+        interpolation="nearest",
     )
-    ax.plot(np.arange(T), true_states, color="#c7362f", linewidth=2.0, alpha=0.95, zorder=5)
+    ax.plot(
+        np.arange(T), true_states, color="#c7362f", linewidth=2.0, alpha=0.95, zorder=5
+    )
     ax.scatter(np.arange(T), true_states, s=18, color="#c7362f", zorder=6, linewidths=0)
     ax.set_xlim(-0.5, T - 0.5)
     ax.set_ylim(3.5, -0.5)
@@ -96,7 +116,7 @@ def plot_panel(ax, beliefs: np.ndarray, true_states: np.ndarray, title: str, sho
     ax.set_title(title, fontsize=17, fontweight="bold", pad=9)
     ax.set_yticks([0, 1, 2, 3])
     ax.set_yticklabels(STATE_LABELS if show_yticks else [], fontsize=15)
-    ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True, nbins=8))
+    ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True, nbins=16))
     ax.tick_params(axis="x", labelsize=12)
     ax.tick_params(axis="y", labelsize=15, pad=5)
     for y in [0.5, 1.5, 2.5]:
@@ -126,7 +146,8 @@ def main():
                 ref_s = r["lang"][1][:min_T]
         min_T = min(a.shape[0] for c in COND_KEYS for a in agg[c])
         results = {
-            c: (np.stack([a[:min_T] for a in agg[c]]).mean(0), ref_s[:min_T]) for c in COND_KEYS
+            c: (np.stack([a[:min_T] for a in agg[c]]).mean(0), ref_s[:min_T])
+            for c in COND_KEYS
         }
 
     plt.rcParams.update(
@@ -136,18 +157,20 @@ def main():
             "font.family": "DejaVu Sans",
         }
     )
-    fig, axes = plt.subplots(1, 3, figsize=(13.4, 4.05), gridspec_kw={"wspace": 0.06})
+    # three panels side by side, each wide enough for one column per time step
+    fig, axes = plt.subplots(1, 3, figsize=(20.0, 4.3), gridspec_kw={"wspace": 0.05})
 
-    im = None
     for ci, cond in enumerate(COND_KEYS):
         beliefs, true_states = results[cond]
-        im = plot_panel(
+        plot_panel(
             axes[ci], beliefs, true_states, title=COND_TITLES[ci], show_yticks=(ci == 0)
         )
 
     sm = plt.cm.ScalarMappable(cmap=CMAP, norm=plt.Normalize(0, 1))
     sm.set_array([])
-    cbar = fig.colorbar(sm, ax=axes.tolist(), orientation="vertical", fraction=0.018, pad=0.02)
+    cbar = fig.colorbar(
+        sm, ax=axes.tolist(), orientation="vertical", fraction=0.012, pad=0.012
+    )
     cbar.set_label(r"Belief $b_t(s_i)$", fontsize=13)
     cbar.ax.tick_params(labelsize=12)
 

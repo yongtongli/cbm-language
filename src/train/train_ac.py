@@ -1,21 +1,17 @@
-"""Offline Actor-Critic (AWR variant) for cost minimization.
+"""Offline actor-critic training with advantage-weighted regression."""
 
-Advantage-weighted regression instead of standard policy gradient: it
-reweights behavioral cloning by how good each action was, rather than
-pushing action probabilities toward zero, which keeps it stable offline.
-"""
-
-import argparse
-import csv
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import argparse
+import csv
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 from torch import optim
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from models import PolicyNet, ValueNet
 
 
@@ -71,6 +67,7 @@ def main():
                 cost_seq = torch.tensor(cost_data[idx], dtype=torch.float32)
                 c_scaled = cost_seq / max(args.cost_scale, 1e-8)
 
+                # ---- value network: compute returns & train ------------------
                 with torch.no_grad():
                     vals = vnet(obs_seq).squeeze(-1)
 
@@ -89,17 +86,20 @@ def main():
                 torch.nn.utils.clip_grad_norm_(vnet.parameters(), 1.0)
                 opt_v.step()
 
-                # cost minimization: negative advantage (below-average cost) -> high weight
+                # ---- AWR policy update ---------------------------------------
                 adv = (returns_t - vals).detach()
+                # For cost min: negative advantage = good action → high weight
+                # Clamp raw adv to prevent extreme weights
                 adv_clamp = adv.clamp(-5.0, 5.0)
                 awr_w = torch.exp(-adv_clamp / args.awr_beta)
-                awr_w = (awr_w / awr_w.mean()).detach()
+                awr_w = (awr_w / awr_w.mean()).detach()  # normalize by mean
 
                 logits_all = pnet(obs_seq)
                 dist_all = torch.distributions.Categorical(logits=logits_all)
                 logps_t = dist_all.log_prob(act_seq)
                 ents_t = dist_all.entropy()
 
+                # Minimize weighted negative log-prob (maximize weighted likelihood)
                 pi_loss = -(awr_w * logps_t).mean() - args.entropy_coef * ents_t.mean()
                 opt_pi.zero_grad()
                 pi_loss.backward()
