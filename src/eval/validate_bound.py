@@ -102,9 +102,6 @@ def main():
     if not result_files:
         raise FileNotFoundError(f"no noise-sweep results found in {a.rnoise_dir}")
     df = pd.concat([pd.read_csv(path) for path in result_files], ignore_index=True)
-    df = df[
-        np.isclose(df.eps * 10, np.round(df.eps * 10))
-    ]  # uniform grid 0, 0.1, ..., 1
     v_mdp = mdp_value(raw.t_run, raw.c_maintenance, raw.c_failure, a.gamma)[0]
     df = df.assign(gap=lambda d: d.v_b0 - v_mdp)  # V^pi_eps(b_0) - V*_MDP(1), b_0 = e_1
     g = df.groupby("eps").gap.agg(["mean", "std"]).reset_index()
