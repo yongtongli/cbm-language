@@ -98,7 +98,7 @@ def main():
         model,
         "ac",
         lambda: make_env(a.val_seed + a.seed),
-        np.linspace(0.05, 0.95, 19),
+        np.linspace(0.05, 0.95, 181),  # step 0.005
         a.val_episodes,
         a.horizon,
     )

@@ -230,7 +230,7 @@ def main():
     )
     ap.add_argument("--threshold_min", type=float, default=0.05)
     ap.add_argument("--threshold_max", type=float, default=0.95)
-    ap.add_argument("--threshold_steps", type=int, default=19)
+    ap.add_argument("--threshold_steps", type=int, default=181)  # step 0.005
     ap.add_argument("--val_episodes", type=int, default=100)
     ap.add_argument("--val_seed", type=int, default=10042)
     ap.add_argument(

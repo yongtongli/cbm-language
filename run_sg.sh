@@ -97,7 +97,7 @@ TUNE_COMMON=(
     --tune_thresholds
     --threshold_min 0.05
     --threshold_max 0.95
-    --threshold_steps 19
+    --threshold_steps 181
     --val_episodes 100
 )
 
