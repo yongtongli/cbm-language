@@ -4,8 +4,9 @@ The policy trained with noise probability eps is evaluated in the
 SG simulator with the same noise.  --noise report (default): with probability eps a report is
 drawn independently of the state and the filter uses the mixture likelihood; --noise uniform:
 with probability eps the filter replaces the likelihood by the uniform one.  The P(maintain) threshold is selected on
-validation rollouts (env seed val_seed + seed); the test rollouts (env seed = seed) give the
-mean total cost and the mean discounted cost from the initial belief, V(b_0).
+validation rollouts (env seed val_seed + seed); test rollouts with env seed 20000 + seed give the
+mean total cost, and rollouts with env seed seed + 1 the mean discounted cost from the initial
+belief, V(b_0).  The offline training data use env seed = seed.
 
     python src/eval/eval_noise_sweep.py --eps 0.25 --seed 42 --ckpt outputs/sg_rnoise/ac_e0.25_s42/policy_net.pt \
         --out_csv outputs/sg_rnoise/eval_e0.25_s42.csv
@@ -47,6 +48,8 @@ def main():
     ap.add_argument("--n_episodes", type=int, default=500)
     ap.add_argument("--val_episodes", type=int, default=100)
     ap.add_argument("--val_seed", type=int, default=10042)
+    ap.add_argument("--test_seed_offset", type=int, default=20000,
+                    help="cost test env seed = seed + offset; the offline data use env seed = seed")
     ap.add_argument("--horizon", type=int, default=200)
     ap.add_argument("--gamma", type=float, default=0.98)
     ap.add_argument(
@@ -102,7 +105,7 @@ def main():
         a.val_episodes,
         a.horizon,
     )
-    r = evaluate(model, "ac", make_env(a.seed), a.n_episodes, a.horizon, threshold)
+    r = evaluate(model, "ac", make_env(a.seed + a.test_seed_offset), a.n_episodes, a.horizon, threshold)
     v = discounted_value(
         model, make_env(a.seed + 1), threshold, a.n_episodes, a.horizon, a.gamma
     )

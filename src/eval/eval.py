@@ -233,6 +233,8 @@ def main():
     ap.add_argument("--threshold_steps", type=int, default=181)  # step 0.005
     ap.add_argument("--val_episodes", type=int, default=100)
     ap.add_argument("--val_seed", type=int, default=10042)
+    ap.add_argument("--inf_test_seed_offset", type=int, default=20000,
+                    help="informative test env seed = seed + offset; the offline data use env seed = seed")
     ap.add_argument(
         "--risk_feature",
         action="store_true",
@@ -375,7 +377,7 @@ def main():
             "bundle": informative_bundle,
             "use_language": True,
             "lang_alpha": args.lang_alpha_informative,
-            "test_seed": args.seed,
+            "test_seed": args.seed + args.inf_test_seed_offset,
             "val_seed": args.val_seed,
         },
         {

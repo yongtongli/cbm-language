@@ -7,7 +7,7 @@
   threshold : belief-threshold rule "maintain when b(K-1) + b(K) > c", c selected on the validation
               rollouts from {0.005, 0.010, ..., 0.995}, then evaluated on the test rollouts.
 
-Seeds follow eval.py: informative test seed s / validation 10042+s, no language s+1 / 10043+s,
+Seeds follow eval.py: informative test seed 20000+s / validation 10042+s, no language s+1 / 10043+s,
 vague s+2 / 10044+s; 500 test and 100 validation episodes of H = 200.  One CSV row per run.
 
     python src/eval/pomdp_vi.py --setting informative --method vi --seed 42 \
@@ -166,6 +166,8 @@ def main():
     ap.add_argument("--setting", choices=list(SEED_OFF), required=True)
     ap.add_argument("--method", choices=["vi", "threshold"], required=True)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--inf_test_seed_offset", type=int, default=20000,
+                    help="informative test env seed = seed + offset (as eval.py)")
     ap.add_argument("--c_m", type=float, default=100.0)
     ap.add_argument("--c_f", type=float, default=500.0)
     ap.add_argument("--gamma", type=float, default=0.98)
@@ -199,7 +201,8 @@ def main():
         param = best[1]
         pol = lambda b, c=param: int(b[2] + b[3] > c)
         extra = ",,"
-    mean, sd, hit = rollout(make_env(raw, tm, tb, lang, a.seed + off), pol, a.n_episodes, a.horizon)
+    test_off = a.inf_test_seed_offset if a.setting == "informative" else 0
+    mean, sd, hit = rollout(make_env(raw, tm, tb, lang, a.seed + off + test_off), pol, a.n_episodes, a.horizon)
     out = Path(a.out_csv)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("setting,method,seed,c_m,c_f,param,mean_total_cost,std_total_cost,"
