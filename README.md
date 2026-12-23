@@ -12,8 +12,6 @@ All reports are synthetic. No industrial data are included.
 | `sg_informative.csv` | 328 (83 / 78 / 85 / 82) | report pool of the informative-language condition |
 | `sg_vague.csv` | 400 (100 per state) | report pool of the vague-language condition |
 
-No report in the two pools appears in `sg_trajectories.csv`. The informative reports are generated from the same templates as the trajectories with different units, contexts, and measurement values. The vague reports use separate templates.
-
 Offline training data, validation episodes, and test episodes are simulated from the pools with disjoint environment seeds. For training seed s:
 
 | | Informative | No language | Vague |
