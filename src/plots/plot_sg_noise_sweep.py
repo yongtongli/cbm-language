@@ -1,5 +1,5 @@
 """
-Case I language-informativeness sweep (Figure 5): AC policy maps for report-noise probability eps
+Case I language-informativeness sweep (policy-map figure): AC policy maps for report-noise probability eps
 (with probability eps a report is drawn independently of the state; the filter uses the
 mixture likelihood).
 

@@ -64,7 +64,7 @@ def make_model(args) -> TextEmissionModel:
         emission=args.emission,
         nu=args.nu,
         fit_method=args.fit,
-        state_scale=args.state_scale,
+        state_scale=args.state_scale and args.emission == "tied_student" and args.fit == "em",
         state_nu=args.state_nu,
         voyage_model=args.voyage_model,
         pca_dim=args.pca_dim,
@@ -110,18 +110,23 @@ def main() -> None:
     )
     parser.add_argument("--emission", choices=EMISSIONS, default="tied_student")
     parser.add_argument("--voyage_model", default="voyage-3")
-    parser.add_argument("--pca_dim", type=int, default=32)
-    parser.add_argument("--nu", type=float, default=5.0, help="tied_student only")
+    parser.add_argument("--pca_dim", type=int, default=64)
+    parser.add_argument("--nu", type=float, default=20.0, help="tied_student only")
     parser.add_argument(
         "--fit",
         choices=["moment", "em"],
-        default="moment",
+        default="em",
         help="tied_student only: moment estimates or EM (MLE with shrinkage)",
     )
     parser.add_argument(
         "--state_scale",
         action="store_true",
-        help="tied_student + em only: per-state scale Sigma_s = c_s Sigma",
+        default=True,
+        help="tied_student + em only: per-state scale Sigma_s = c_s Sigma (default; ignored otherwise)",
+    )
+    parser.add_argument(
+        "--no_state_scale", dest="state_scale", action="store_false",
+        help="common scale for all states (c_s = 1)",
     )
     parser.add_argument(
         "--state_nu",

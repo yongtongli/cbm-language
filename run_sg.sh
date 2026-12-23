@@ -1,27 +1,25 @@
 #!/usr/bin/env bash
 # SG (steam-generator) synthetic benchmark pipeline (Case Study I)
-#   1. fit the tied Student-t observation model p(z | s) by EM and estimate T_bel by Baum-Welch
+#   1. observation model and T_bel: by default the fitted Student-t model and the Baum-Welch
+#      estimate used in the paper (checkpoints/sg_model/, which also caches the Voyage-3
+#      embeddings of every report in data/); FIT_MODEL=1 refits both from data/ (needs
+#      VOYAGE_API_KEY; Voyage embeddings are not bit-reproducible, so results differ slightly)
 #   2. 9 runs: 3 algos (AC / PPO / SAC) x 3 language conditions (informative / vague / none)
 #   3. report-noise sweep for Figures 5 and 6 (AC; set NOISE_SWEEP=0 to skip)
-#
-# Requires VOYAGE_API_KEY (reports are embedded with Voyage-3).
+#   4. value iteration and belief-threshold benchmarks, cost-ratio sensitivity, and the
+#      optimal-policy curve of the value-gap figure (set MODEL_BENCH=0 to skip)
 #
 # Usage (from the repo root):
-#   export VOYAGE_API_KEY="your_key_here"
 #   bash run_sg.sh
 # The paper reports the mean over training seeds 42 1 2 3 4 (SEED=1 bash run_sg.sh, ...) and
 # over seeds 42 1 2 for the noise sweep.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [[ -z "${VOYAGE_API_KEY:-}" ]]; then
-    echo "ERROR: VOYAGE_API_KEY is not set."
-    echo "       Run: export VOYAGE_API_KEY=\"your_key_here\""
-    exit 1
-fi
-
 SEED="${SEED:-42}"
 NOISE_SWEEP="${NOISE_SWEEP:-1}"
+MODEL_BENCH="${MODEL_BENCH:-1}"
+FIT_MODEL="${FIT_MODEL:-0}"
 NOISE_SEEDS="${NOISE_SEEDS:-42 1 2}"
 EPS_LIST="0 0.1 0.2 0.25 0.3 0.4 0.5 0.6 0.7 0.75 0.8 0.9 1"
 
@@ -34,23 +32,26 @@ EMISSION="$MODEL_OUT/student_em.joblib"
 T_BEL="$MODEL_OUT/t_bel.csv"
 DATA_OUT="outputs/sg_data"
 
-if [ ! -f "$SG_EXPERT" ] || [ ! -f "$SG_LABELED" ] || [ ! -f "$SG_VAGUE" ]; then
-    echo "ERROR: SG dataset files not found under $DATA_DIR/."
-    echo "       Download them from https://huggingface.co/datasets/lyt2026/cbm-language-dataset"
-    exit 1
-fi
-
 mkdir -p "$MODEL_OUT" "$DATA_OUT"
 
-echo "Fitting the Student-t observation model..."
-python src/train/train_text_emission.py \
-    --labeled "$SG_LABELED" \
-    --output  "$EMISSION" \
-    --emission tied_student --fit em --state_scale --nu 20 --pca_dim 64 --skip_diagnostics \
-    --precache_csv "$SG_EXPERT" --precache_csv "$SG_VAGUE"
+if [[ "$FIT_MODEL" == 1 ]]; then
+    if [[ -z "${VOYAGE_API_KEY:-}" ]]; then
+        echo "ERROR: FIT_MODEL=1 needs VOYAGE_API_KEY (export VOYAGE_API_KEY=...)."
+        exit 1
+    fi
+    echo "Fitting the Student-t observation model..."
+    python src/train/train_text_emission.py \
+        --labeled "$SG_LABELED" \
+        --output  "$EMISSION" \
+        --emission tied_student --fit em --state_scale --nu 20 --pca_dim 64 --skip_diagnostics \
+        --precache_csv "$SG_EXPERT" --precache_csv "$SG_VAGUE"
 
-echo "Estimating T_bel by Baum-Welch..."
-python src/train/estimate_t_bel.py --labeled "$SG_LABELED" --emission_model "$EMISSION" --out "$T_BEL"
+    echo "Estimating T_bel by Baum-Welch..."
+    python src/train/estimate_t_bel.py --labeled "$SG_LABELED" --emission_model "$EMISSION" --out "$T_BEL"
+else
+    cp checkpoints/sg_model/student_em.joblib "$EMISSION"
+    cp checkpoints/sg_model/t_bel.csv "$T_BEL"
+fi
 
 COMMON=(
     --labeled_csv "$SG_LABELED"
@@ -143,6 +144,28 @@ if [[ "$NOISE_SWEEP" == 1 ]]; then
     done
     python src/plots/plot_sg_noise_sweep.py --algo ac --outdir outputs/sg_plots
     python src/eval/validate_bound.py --outdir outputs/sg_plots
+fi
+
+# Model-based benchmarks: grid value iteration and the belief-threshold rule for the three
+# language conditions at c_f = 500, both for c_f = 250, 1000, 2000 (cost-ratio sensitivity),
+# and the optimal-POMDP curve of the value-gap figure (reports sampled from the fitted Student-t).
+if [[ "$MODEL_BENCH" == 1 ]]; then
+    B=outputs/sg_vi
+    for cf in 500 250 1000 2000; do
+        for st in informative vague no_lang; do
+            for m in vi threshold; do
+                python src/eval/pomdp_vi.py --setting "$st" --method "$m" --seed "$SEED" --c_f "$cf" \
+                    --emission_model "$EMISSION" --t_bel "$T_BEL" --out_csv "$B/${st}_${m}_cf${cf}_s$SEED.csv"
+            done
+        done
+    done
+    if [[ "$NOISE_SWEEP" == 1 ]]; then
+        for ss in 0 1; do
+            python src/eval/vi_bound_curve.py --sample_seed "$ss" --emission_model "$EMISSION" \
+                --t_bel "$T_BEL" --out_csv "$B/bound_vi_s$ss.csv"
+        done
+        python src/plots/plot_bound_validation.py --outdir outputs/sg_plots
+    fi
 fi
 
 echo "Done."

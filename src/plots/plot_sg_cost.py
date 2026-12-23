@@ -1,4 +1,4 @@
-"""Create figures/sg_cost_main.png (Figure 2 in the paper) from sg_eval_{algo}/compare.csv."""
+"""Create figures/sg_cost_main.png (cost figure of Case Study I) from sg_eval_{algo}/compare.csv."""
 
 from __future__ import annotations
 

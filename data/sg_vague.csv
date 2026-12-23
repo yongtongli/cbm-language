@@ -1,0 +1,401 @@
+alarm_text,state
+No alarms received on steam generator B during evening shift; situation appears normal. Logged for trending.,type1
+Abnormal indication on SG-1 confirmed by reactor operator; severity assessment ongoing.,type3
+Unusual indication on steam generator C noted by shift manager; extent of issue being evaluated.,type3
+Periodic surveillance of steam generator C completed; findings within acceptable limits. Noted in shift log.,type1
+Operations responding to SG-C event; all relevant procedures being followed by shift supervisor.,type4
+SG-C condition escalated during 12-hour shift; emergency response procedures being evaluated.,type4
+Secondary-side data for SG-D shows mild anomaly; cause not yet determined. Monitoring.,type2
+"operations crew reported SG-3 degradation indicator; management notified, response being planned.",type3
+shift supervisor documented steam generator A observation during day shift; data reviewed but inconclusive.,type2
+Plant management notified of SG-B condition; safety systems being verified by operations crew.,type4
+Elevated readings on SG-A reported during day shift; engineering evaluation in progress.,type3
+Unusual indication on SG-2 noted by shift manager; extent of adverse trend being evaluated.,type3
+SG-B operating satisfactorily but with marginally elevated readings; being tracked.,type2
+"instrument tech reported SG-3 degradation indicator; management notified, response being planned.",type3
+No alarms received on SG-4 during day shift; situation appears normal. No operator action needed.,type1
+No alarms received on steam generator C during day shift; situation appears normal. Will recheck next reading.,type1
+Abnormal indication on SG-D noted by instrument tech; severity assessment ongoing.,type3
+chemistry technician flagged steam generator B for closer attention this night shift; readings near upper normal band.,type2
+steam generator C condition escalated during swing shift; emergency response procedures being evaluated.,type4
+steam generator C readings show some variation from baseline; shift supervisor requested additional monitoring.,type2
+Operations responding to SG-A event; all relevant procedures being followed by auxiliary operator.,type4
+Shift supervisor reviewed steam generator C data; readings consistent with recent trends.,type1
+Leakage indication on SG-2 slightly above recent average; could be instrument drift.,type2
+"shift supervisor managing significant SG-4 event; extent being observed, recovery actions pending.",type4
+Unusual indication on steam generator C noted by auxiliary operator; extent of deviation being evaluated.,type3
+"Chemistry data for SG-1 shows minor deviation; source unclear, investigation pending.",type2
+Significant deviation on SG-4 identified; unit status under immediate review by management.,type4
+SG-C requires corrective maintenance based on recent data trend; planning under way.,type3
+SG-B condition escalated during night shift; emergency response procedures being evaluated.,type4
+SG-C performance log updated by shift manager during night shift; parameters appear stable.,type1
+auxiliary operator documented steam generator C observation during day shift; data reviewed but inconclusive.,type2
+SG-4 operating with elevated parameters; decision on corrective action pending review.,type3
+Leakage indication on SG-3 slightly above recent average; could be instrument drift.,type2
+Elevated readings on SG-3 reported during day shift; engineering evaluation in progress.,type3
+SG-A condition escalated during this watch; emergency response procedures being evaluated.,type4
+Periodic surveillance of SG-1 completed; findings within acceptable limits. No further action at this time.,type1
+steam generator B condition escalated during swing shift; emergency response procedures being evaluated.,type4
+"shift manager managing significant SG-2 event; extent being verified, recovery actions pending.",type4
+Plant management notified of steam generator B condition; safety systems being verified by chemistry technician.,type4
+steam generator B operating without unusual indications this 12-hour shift; logged by health physics technician.,type1
+instrument tech declared SG-2 condition requires immediate action; appropriate steps being taken.,type4
+Elevated readings on steam generator B reported during 12-hour shift; engineering evaluation in progress.,type3
+No alarms received on SG-D during night shift; situation appears normal. Will recheck next reading.,type1
+SG-1 operating without unusual indications this 12-hour shift; logged by shift manager.,type1
+Abnormal indication on SG-4 noted by shift supervisor; severity assessment ongoing.,type3
+steam generator C parameters reviewed during evening shift; readings nominal with minor fluctuation. Logged for trending.,type1
+Periodic surveillance of SG-1 completed; findings within acceptable limits. No operator action needed.,type1
+Operations responding to SG-B event; all relevant procedures being followed by shift supervisor.,type4
+SG-3 readings show some variation from baseline; chemistry technician requested additional monitoring.,type2
+Secondary-side data for steam generator A shows mild anomaly; cause not yet determined. Monitoring.,type2
+steam generator B chemistry and leakage data reviewed; values comfortably within acceptable range. Logged for trending.,type1
+instrument tech documented SG-3 observation during night shift; data reviewed but inconclusive.,type2
+"reactor operator reported SG-4 degradation indicator; management notified, response being planned.",type3
+health physics technician declared SG-3 condition requires immediate action; appropriate steps being taken.,type4
+shift supervisor declared steam generator B condition requires immediate action; appropriate steps being taken.,type4
+SG-2 condition requires attention; shift supervisor has documented observations for review.,type3
+"instrument tech reported SG-4 degradation indicator; management notified, response being planned.",type3
+SG-D operating with elevated parameters; decision on corrective action pending review.,type3
+"Major corrective action initiated for SG-2; full assessment under way, outage possible.",type4
+Elevated readings on SG-1 reported during current shift; engineering evaluation in progress.,type3
+Operator walkdown of SG-B area completed; no obvious issues identified. Will recheck.,type1
+steam generator C condition assessment pending; recent readings warrant additional evaluation.,type2
+Operator walkdown of SG-A area completed; no obvious issues identified. Will recheck.,type1
+SG-3 readings show some variation from baseline; reactor operator requested additional monitoring.,type2
+steam generator B operating outside preferred range; corrective action being coordinated.,type3
+Unit responding to steam generator A integrity event; shift manager coordinating with all departments.,type4
+operations crew notes steam generator A parameters are in satisfactory condition based on current readings.,type1
+SG-1 condition requires attention; shift manager has documented observations for review.,type3
+SG-A situation being managed per emergency guidance; shift supervisor directing response efforts.,type4
+steam generator C requires corrective maintenance based on recent data trend; planning under way.,type3
+steam generator B chemistry and leakage data reviewed; values in line with acceptable range. No corrective action required.,type1
+steam generator C condition requires attention; operations crew has documented observations for review.,type3
+SG-2 requires corrective maintenance based on recent data trend; planning under way.,type3
+SG-2 condition assessment pending; recent readings warrant additional evaluation.,type2
+Operations responding to SG-4 event; all relevant procedures being followed by health physics technician.,type4
+SG-D operating without unusual indications this evening shift; logged by operations crew.,type1
+SG-2 data shows concerning trend; maintenance team notified and assessing situation.,type3
+SG-A condition requires attention; instrument tech has documented observations for review.,type3
+Emergency protocols activated for SG-D condition; all personnel responding as directed.,type4
+chemistry technician documented SG-A observation during day shift; data reviewed but inconclusive.,type2
+"Chemistry data for steam generator C shows minor deviation; source unclear, investigation pending.",type2
+Routine check of steam generator C completed by shift supervisor; no significant concern noted at this time.,type1
+SG-C performance log updated by chemistry technician during 12-hour shift; parameters appear stable.,type1
+SG-D condition requires attention; shift supervisor has documented observations for review.,type3
+Elevated readings on steam generator A reported during night shift; engineering evaluation in progress.,type3
+Plant management notified of SG-D condition; safety systems being verified by chemistry technician.,type4
+operations crew flagged steam generator A for closer attention this night shift; readings near upper normal band.,type2
+SG-4 data shows concerning trend; maintenance team notified and assessing situation.,type3
+"Major corrective action initiated for SG-1; full assessment under way, outage possible.",type4
+Secondary-side data for steam generator C shows mild anomaly; cause not yet determined. Monitoring.,type2
+Unit responding to steam generator C integrity event; chemistry technician coordinating with all departments.,type4
+steam generator C trend slightly elevated over the past few days; engineering review being considered.,type2
+Abnormal indication on steam generator B logged by chemistry technician; severity assessment ongoing.,type3
+Unusual indication on SG-D noted by chemistry technician; extent of anomaly being evaluated.,type3
+Operations team monitoring SG-D closely following abnormal reading during night shift.,type3
+operations crew notes SG-B parameters are in satisfactory condition based on current readings.,type1
+"instrument tech reported SG-D degradation indicator; management notified, response being planned.",type3
+shift manager notes SG-A parameters are in satisfactory condition based on current readings.,type1
+steam generator B chemistry and leakage data reviewed; values consistent with acceptable range. No corrective action required.,type1
+SG-3 chemistry and leakage data reviewed; values comfortably within acceptable range. Noted in shift log.,type1
+SG-1 condition escalated during 12-hour shift; emergency response procedures being evaluated.,type4
+SG-4 performance log updated by reactor operator during this watch; parameters appear stable.,type1
+Secondary-side data for SG-4 shows mild anomaly; cause not yet determined. Monitoring.,type2
+shift supervisor declared SG-3 condition requires immediate action; appropriate steps being taken.,type4
+"chemistry technician reported SG-3 degradation indicator; management notified, response being planned.",type3
+Leakage indication on SG-C slightly above recent average; could be instrument drift.,type2
+Routine check of SG-3 completed by instrument tech; no significant issue noted at this time.,type1
+Leakage indication on steam generator B slightly above recent average; could be instrument drift.,type2
+Operations responding to SG-A event; all relevant procedures being followed by shift manager.,type4
+shift manager documented steam generator C observation during current shift; data reviewed but inconclusive.,type2
+operations crew documented SG-A observation during current shift; data reviewed but inconclusive.,type2
+auxiliary operator notes SG-2 parameters are in satisfactory condition based on current readings.,type1
+shift supervisor notes SG-C parameters are in satisfactory condition based on current readings.,type1
+Operator walkdown of SG-4 area completed; no obvious issues identified. Will recheck.,type1
+Operator walkdown of steam generator B area completed; no obvious issues identified. Will recheck.,type1
+"Chemistry data for SG-3 shows minor deviation; source unclear, investigation pending.",type2
+Operations team monitoring steam generator B closely following abnormal reading during current shift.,type3
+SG-A condition escalated during 12-hour shift; emergency response procedures being evaluated.,type4
+SG-B data shows concerning trend; maintenance team notified and assessing situation.,type3
+Leakage indication on SG-A slightly above recent average; could be instrument drift.,type2
+SG-1 chemistry and leakage data reviewed; values within acceptable range. No further action at this time.,type1
+Operations responding to steam generator A event; all relevant procedures being followed by health physics technician.,type4
+Significant deviation on SG-2 identified; unit status under immediate review by management.,type4
+Plant management notified of SG-4 condition; safety systems being verified by auxiliary operator.,type4
+SG-2 operating without unusual indications this this watch; logged by auxiliary operator.,type1
+Periodic surveillance of SG-C completed; findings within acceptable limits. No corrective action required.,type1
+SG-1 parameters reviewed during day shift; readings nominal with minor fluctuation. Logged for trending.,type1
+Emergency protocols activated for SG-B condition; all personnel responding as directed.,type4
+SG-3 parameters reviewed during night shift; readings nominal with minor fluctuation. No corrective action required.,type1
+SG-3 operating without unusual indications this day shift; logged by shift manager.,type1
+SG-A requires corrective maintenance based on recent data trend; planning under way.,type3
+Operations team monitoring SG-D closely following abnormal reading during evening shift.,type3
+chemistry technician declared steam generator A condition requires immediate action; appropriate steps being taken.,type4
+"operations crew reported steam generator B degradation indicator; management notified, response being planned.",type3
+steam generator C operating satisfactorily but with marginally elevated readings; being tracked.,type2
+"Chemistry data for SG-B shows minor deviation; source unclear, investigation pending.",type2
+SG-A operating outside preferred range; corrective action being coordinated.,type3
+Surveillance data for steam generator C reviewed; some parameters trending in unfavorable direction.,type2
+No alarms received on SG-D during swing shift; situation appears normal. No corrective action required.,type1
+"reactor operator reported SG-B degradation indicator; management notified, response being planned.",type3
+SG-D chemistry and leakage data reviewed; values within acceptable range. Situation being monitored.,type1
+Unusual indication on SG-3 noted by shift supervisor; extent of concern being evaluated.,type3
+"instrument tech reported steam generator B degradation indicator; management notified, response being planned.",type3
+SG-2 readings show some variation from baseline; chemistry technician requested additional monitoring.,type2
+No alarms received on SG-D during evening shift; situation appears normal. No further action at this time.,type1
+SG-D trend slightly elevated over the past few days; engineering review being considered.,type2
+SG-B situation being managed per emergency guidance; shift supervisor directing response efforts.,type4
+Periodic surveillance of steam generator B completed; findings within acceptable limits. Will recheck next reading.,type1
+Operations team monitoring SG-B closely following abnormal reading during swing shift.,type3
+health physics technician documented SG-4 observation during swing shift; data reviewed but inconclusive.,type2
+SG-2 performance log updated by health physics technician during night shift; parameters appear stable.,type1
+steam generator B chemistry and leakage data reviewed; values well within acceptable range. No further action at this time.,type1
+reactor operator documented steam generator C observation during night shift; data reviewed but inconclusive.,type2
+Operator walkdown of SG-D area completed; no obvious issues identified. Will recheck.,type1
+SG-D chemistry and leakage data reviewed; values in line with acceptable range. No operator action needed.,type1
+steam generator A condition assessment pending; recent readings warrant additional evaluation.,type2
+Surveillance data for SG-A reviewed; some parameters trending in unfavorable direction.,type2
+shift supervisor notes SG-2 parameters are in satisfactory condition based on current readings.,type1
+SG-1 trend slightly elevated over the past few days; engineering review being considered.,type2
+SG-B condition requires attention; health physics technician has documented observations for review.,type3
+SG-D condition assessment pending; recent readings warrant additional evaluation.,type2
+Periodic surveillance of SG-3 completed; findings within acceptable limits. No corrective action required.,type1
+Operations responding to steam generator A event; all relevant procedures being followed by instrument tech.,type4
+Routine check of SG-A completed by auxiliary operator; no significant concern noted at this time.,type1
+steam generator B requires corrective maintenance based on recent data trend; planning under way.,type3
+health physics technician declared SG-2 condition requires immediate action; appropriate steps being taken.,type4
+steam generator A chemistry and leakage data reviewed; values within acceptable range. Situation being monitored.,type1
+"shift manager reported SG-1 degradation indicator; management notified, response being planned.",type3
+steam generator C operating with elevated parameters; decision on corrective action pending review.,type3
+SG-3 parameters reviewed during evening shift; readings nominal with minor fluctuation. No operator action needed.,type1
+Elevated readings on SG-A reported during night shift; engineering evaluation in progress.,type3
+Plant management notified of SG-C condition; safety systems being verified by health physics technician.,type4
+Leakage indication on steam generator A slightly above recent average; could be instrument drift.,type2
+Operator walkdown of steam generator C area completed; no obvious issues identified. Will recheck.,type1
+SG-C chemistry and leakage data reviewed; values within acceptable range. Logged for trending.,type1
+"instrument tech managing significant SG-C event; extent being validated, recovery actions pending.",type4
+SG-1 condition assessment pending; recent readings warrant additional evaluation.,type2
+Operations team monitoring SG-C closely following abnormal reading during 12-hour shift.,type3
+shift manager declared SG-2 condition requires immediate action; appropriate steps being taken.,type4
+Leakage indication on SG-D slightly above recent average; could be instrument drift.,type2
+Operator walkdown of SG-1 area completed; no obvious issues identified. Will recheck.,type1
+Operations responding to steam generator C event; all relevant procedures being followed by operations crew.,type4
+SG-C data shows concerning trend; maintenance team notified and assessing situation.,type3
+Periodic surveillance of SG-C completed; findings within acceptable limits. Noted in shift log.,type1
+"Major corrective action initiated for steam generator A; full assessment under way, outage possible.",type4
+Significant abnormal indication on SG-1 identified; unit status under immediate review by management.,type4
+No alarms received on steam generator C during evening shift; situation appears normal. Noted in shift log.,type1
+"chemistry technician managing significant SG-1 event; extent being observed, recovery actions pending.",type4
+steam generator A operating with elevated parameters; decision on corrective action pending review.,type3
+Secondary-side data for steam generator B shows mild anomaly; cause not yet determined. Monitoring.,type2
+SG-B readings show some variation from baseline; reactor operator requested additional monitoring.,type2
+Elevated readings on SG-1 reported during this watch; engineering evaluation in progress.,type3
+SG-C operating without unusual indications this night shift; logged by shift supervisor.,type1
+Secondary-side data for SG-2 shows mild anomaly; cause not yet determined. Monitoring.,type2
+Operations team monitoring steam generator A closely following abnormal reading during this watch.,type3
+"Chemistry data for SG-C shows minor deviation; source unclear, investigation pending.",type2
+No alarms received on SG-2 during this watch; situation appears normal. Situation being monitored.,type1
+SG-A readings show some variation from baseline; shift manager requested additional monitoring.,type2
+SG-1 performance log updated by operations crew during this watch; parameters appear stable.,type1
+operations crew flagged steam generator A for closer attention this swing shift; readings near upper normal band.,type2
+"health physics technician reported steam generator A degradation indicator; management notified, response being planned.",type3
+Operations team monitoring SG-1 closely following abnormal reading during current shift.,type3
+auxiliary operator flagged SG-C for closer attention this day shift; readings near upper normal band.,type2
+SG-3 operating without unusual indications this this watch; logged by chemistry technician.,type1
+SG-4 operating without unusual indications this 12-hour shift; logged by reactor operator.,type1
+Operations responding to SG-3 event; all relevant procedures being followed by shift manager.,type4
+Unit responding to SG-B integrity event; health physics technician coordinating with all departments.,type4
+SG-C condition escalated during this watch; emergency response procedures being evaluated.,type4
+SG-2 performance log updated by operations crew during day shift; parameters appear stable.,type1
+Unusual indication on SG-A noted by chemistry technician; extent of adverse trend being evaluated.,type3
+"Major corrective action initiated for SG-A; full assessment under way, outage possible.",type4
+Operations responding to SG-B event; all relevant procedures being followed by reactor operator.,type4
+Significant abnormal indication on SG-C identified; unit status under immediate review by management.,type4
+No alarms received on SG-3 during swing shift; situation appears normal. No further action at this time.,type1
+instrument tech flagged SG-D for closer attention this swing shift; readings near upper normal band.,type2
+Periodic surveillance of SG-B completed; findings within acceptable limits. Situation being monitored.,type1
+Unit responding to SG-A integrity event; instrument tech coordinating with all departments.,type4
+steam generator A chemistry and leakage data reviewed; values within acceptable range. Will recheck next reading.,type1
+"Major corrective action initiated for steam generator B; full assessment under way, outage possible.",type4
+Routine check of SG-3 completed by chemistry technician; no significant issue noted at this time.,type1
+SG-D operating satisfactorily but with marginally elevated readings; being tracked.,type2
+SG-C parameters reviewed during night shift; readings nominal with minor fluctuation. No operator action needed.,type1
+SG-3 parameters reviewed during night shift; readings nominal with minor fluctuation. Logged for trending.,type1
+No alarms received on steam generator A during night shift; situation appears normal. Situation being monitored.,type1
+Unit responding to steam generator C integrity event; shift manager coordinating with all departments.,type4
+"operations crew managing significant SG-3 event; extent being observed, recovery actions pending.",type4
+Elevated readings on steam generator B reported during evening shift; engineering evaluation in progress.,type3
+Elevated readings on SG-2 reported during current shift; engineering evaluation in progress.,type3
+No alarms received on SG-4 during this watch; situation appears normal. No further action at this time.,type1
+Unusual indication on steam generator A noted by chemistry technician; extent of deviation being evaluated.,type3
+SG-A condition requires attention; shift supervisor has documented observations for review.,type3
+operations crew declared SG-3 condition requires immediate action; appropriate steps being taken.,type4
+Significant issue on SG-3 identified; unit status under immediate review by management.,type4
+"Major corrective action initiated for SG-4; full assessment under way, outage possible.",type4
+SG-3 operating satisfactorily but with marginally elevated readings; being tracked.,type2
+instrument tech documented steam generator B observation during evening shift; data reviewed but inconclusive.,type2
+auxiliary operator flagged SG-3 for closer attention this this watch; readings near upper normal band.,type2
+Routine check of SG-2 completed by instrument tech; no significant anomaly noted at this time.,type1
+steam generator C operating outside preferred range; corrective action being coordinated.,type3
+Shift supervisor reviewed SG-C data; readings consistent with recent trends.,type1
+steam generator A condition escalated during 12-hour shift; emergency response procedures being evaluated.,type4
+Plant management notified of SG-3 condition; safety systems being verified by instrument tech.,type4
+Abnormal indication on SG-1 recorded by health physics technician; severity assessment ongoing.,type3
+Unit responding to SG-D integrity event; operations crew coordinating with all departments.,type4
+Surveillance data for SG-1 reviewed; some parameters trending in unfavorable direction.,type2
+SG-C condition requires attention; auxiliary operator has documented observations for review.,type3
+SG-4 trend slightly elevated over the past few days; engineering review being considered.,type2
+Leakage indication on SG-B slightly above recent average; could be instrument drift.,type2
+Operations team monitoring steam generator A closely following abnormal reading during evening shift.,type3
+Shift supervisor reviewed SG-B data; readings consistent with recent trends.,type1
+Abnormal indication on SG-D documented by operations crew; severity assessment ongoing.,type3
+SG-3 requires corrective maintenance based on recent data trend; planning under way.,type3
+SG-1 operating without unusual indications this 12-hour shift; logged by shift supervisor.,type1
+shift supervisor notes SG-A parameters are in satisfactory condition based on current readings.,type1
+Periodic surveillance of SG-A completed; findings within acceptable limits. Will recheck next reading.,type1
+auxiliary operator flagged SG-2 for closer attention this 12-hour shift; readings near upper normal band.,type2
+SG-1 performance log updated by operations crew during 12-hour shift; parameters appear stable.,type1
+SG-4 parameters reviewed during this watch; readings nominal with minor fluctuation. Noted in shift log.,type1
+Routine check of steam generator B completed by instrument tech; no significant issue noted at this time.,type1
+steam generator A operating satisfactorily but with marginally elevated readings; being tracked.,type2
+Plant management notified of SG-A condition; safety systems being verified by shift supervisor.,type4
+"shift manager reported SG-D degradation indicator; management notified, response being planned.",type3
+SG-1 parameters reviewed during day shift; readings nominal with minor fluctuation. Will recheck next reading.,type1
+Shift supervisor reviewed SG-D data; readings consistent with recent trends.,type1
+Significant abnormal indication on steam generator A identified; unit status under immediate review by management.,type4
+No alarms received on SG-2 during evening shift; situation appears normal. Will recheck next reading.,type1
+SG-1 operating satisfactorily but with marginally elevated readings; being tracked.,type2
+Leakage indication on SG-1 slightly above recent average; could be instrument drift.,type2
+SG-C operating without unusual indications this day shift; logged by operations crew.,type1
+SG-4 requires corrective maintenance based on recent data trend; planning under way.,type3
+Shift supervisor reviewed steam generator B data; readings consistent with recent trends.,type1
+Shift supervisor reviewed SG-4 data; readings consistent with recent trends.,type1
+Operations responding to SG-A event; all relevant procedures being followed by reactor operator.,type4
+Operations responding to SG-2 event; all relevant procedures being followed by health physics technician.,type4
+SG-B trend slightly elevated over the past few days; engineering review being considered.,type2
+"Chemistry data for SG-D shows minor deviation; source unclear, investigation pending.",type2
+health physics technician flagged steam generator C for closer attention this evening shift; readings near upper normal band.,type2
+SG-A chemistry and leakage data reviewed; values well within acceptable range. No corrective action required.,type1
+Operations team monitoring SG-A closely following abnormal reading during evening shift.,type3
+SG-A operating satisfactorily but with marginally elevated readings; being tracked.,type2
+steam generator A operating outside preferred range; corrective action being coordinated.,type3
+SG-3 data shows concerning trend; maintenance team notified and assessing situation.,type3
+Routine check of steam generator C completed by chemistry technician; no significant concern noted at this time.,type1
+Operations team monitoring SG-4 closely following abnormal reading during 12-hour shift.,type3
+steam generator C parameters reviewed during day shift; readings nominal with minor fluctuation. No operator action needed.,type1
+chemistry technician declared SG-C condition requires immediate action; appropriate steps being taken.,type4
+Secondary-side data for SG-A shows mild anomaly; cause not yet determined. Monitoring.,type2
+Operations team monitoring steam generator C closely following abnormal reading during this watch.,type3
+Operator walkdown of SG-3 area completed; no obvious issues identified. Will recheck.,type1
+No alarms received on SG-4 during this watch; situation appears normal. No corrective action required.,type1
+shift manager notes steam generator C parameters are in satisfactory condition based on current readings.,type1
+steam generator A data shows concerning trend; maintenance team notified and assessing situation.,type3
+"instrument tech reported SG-B degradation indicator; management notified, response being planned.",type3
+"auxiliary operator managing significant SG-C event; extent being verified, recovery actions pending.",type4
+SG-A operating with elevated parameters; decision on corrective action pending review.,type3
+instrument tech notes SG-3 parameters are in satisfactory condition based on current readings.,type1
+Operations responding to SG-B event; all relevant procedures being followed by operations crew.,type4
+SG-A readings show some variation from baseline; auxiliary operator requested additional monitoring.,type2
+steam generator A parameters reviewed during 12-hour shift; readings nominal with minor fluctuation. Situation being monitored.,type1
+steam generator B trend slightly elevated over the past few days; engineering review being considered.,type2
+steam generator C condition escalated during evening shift; emergency response procedures being evaluated.,type4
+shift manager declared SG-D condition requires immediate action; appropriate steps being taken.,type4
+steam generator A trend slightly elevated over the past few days; engineering review being considered.,type2
+SG-C parameters reviewed during day shift; readings nominal with minor fluctuation. No further action at this time.,type1
+Significant adverse trend on SG-4 identified; unit status under immediate review by management.,type4
+shift supervisor documented SG-1 observation during night shift; data reviewed but inconclusive.,type2
+"chemistry technician managing significant steam generator A event; extent being logged, recovery actions pending.",type4
+Abnormal indication on steam generator A noted by operations crew; severity assessment ongoing.,type3
+Emergency protocols activated for SG-2 condition; all personnel responding as directed.,type4
+Emergency protocols activated for steam generator B condition; all personnel responding as directed.,type4
+auxiliary operator documented steam generator C observation during this watch; data reviewed but inconclusive.,type2
+SG-A trend slightly elevated over the past few days; engineering review being considered.,type2
+SG-2 condition escalated during swing shift; emergency response procedures being evaluated.,type4
+"Major corrective action initiated for steam generator C; full assessment under way, outage possible.",type4
+Operations team monitoring SG-2 closely following abnormal reading during this watch.,type3
+"Major corrective action initiated for SG-C; full assessment under way, outage possible.",type4
+Secondary-side data for SG-B shows mild anomaly; cause not yet determined. Monitoring.,type2
+SG-3 trend slightly elevated over the past few days; engineering review being considered.,type2
+shift supervisor declared steam generator A condition requires immediate action; appropriate steps being taken.,type4
+SG-4 condition requires attention; reactor operator has documented observations for review.,type3
+SG-C operating without unusual indications this evening shift; logged by chemistry technician.,type1
+Operations team monitoring steam generator A closely following abnormal reading during day shift.,type3
+"reactor operator reported steam generator C degradation indicator; management notified, response being planned.",type3
+Plant management notified of steam generator B condition; safety systems being verified by operations crew.,type4
+Elevated readings on steam generator C reported during night shift; engineering evaluation in progress.,type3
+Elevated readings on steam generator B reported during night shift; engineering evaluation in progress.,type3
+steam generator C performance log updated by chemistry technician during this watch; parameters appear stable.,type1
+No alarms received on SG-A during evening shift; situation appears normal. No corrective action required.,type1
+Leakage indication on steam generator C slightly above recent average; could be instrument drift.,type2
+"Chemistry data for SG-A shows minor deviation; source unclear, investigation pending.",type2
+Unusual indication on steam generator C noted by shift supervisor; extent of anomaly being evaluated.,type3
+Surveillance data for SG-2 reviewed; some parameters trending in unfavorable direction.,type2
+steam generator C situation being managed per emergency guidance; operations crew directing response efforts.,type4
+Elevated readings on SG-2 reported during this watch; engineering evaluation in progress.,type3
+SG-B condition assessment pending; recent readings warrant additional evaluation.,type2
+Plant management notified of steam generator A condition; safety systems being verified by health physics technician.,type4
+Abnormal indication on SG-2 recorded by auxiliary operator; severity assessment ongoing.,type3
+Periodic surveillance of SG-2 completed; findings within acceptable limits. No corrective action required.,type1
+SG-B condition escalated during day shift; emergency response procedures being evaluated.,type4
+Emergency protocols activated for steam generator A condition; all personnel responding as directed.,type4
+Unusual indication on SG-C noted by chemistry technician; extent of concern being evaluated.,type3
+SG-A situation being managed per emergency guidance; reactor operator directing response efforts.,type4
+SG-4 condition assessment pending; recent readings warrant additional evaluation.,type2
+Emergency protocols activated for steam generator C condition; all personnel responding as directed.,type4
+SG-C trend slightly elevated over the past few days; engineering review being considered.,type2
+Elevated readings on SG-2 reported during day shift; engineering evaluation in progress.,type3
+Surveillance data for SG-B reviewed; some parameters trending in unfavorable direction.,type2
+health physics technician declared steam generator B condition requires immediate action; appropriate steps being taken.,type4
+Abnormal indication on SG-3 noted by shift supervisor; severity assessment ongoing.,type3
+chemistry technician documented SG-D observation during swing shift; data reviewed but inconclusive.,type2
+Significant anomaly on steam generator B identified; unit status under immediate review by management.,type4
+"Chemistry data for steam generator B shows minor deviation; source unclear, investigation pending.",type2
+SG-D data shows concerning trend; maintenance team notified and assessing situation.,type3
+SG-3 readings show some variation from baseline; shift manager requested additional monitoring.,type2
+SG-B requires corrective maintenance based on recent data trend; planning under way.,type3
+Emergency protocols activated for SG-4 condition; all personnel responding as directed.,type4
+SG-1 operating with elevated parameters; decision on corrective action pending review.,type3
+SG-B operating outside preferred range; corrective action being coordinated.,type3
+Elevated readings on SG-3 reported during this watch; engineering evaluation in progress.,type3
+"Major corrective action initiated for SG-3; full assessment under way, outage possible.",type4
+"reactor operator managing significant SG-C event; extent being documented, recovery actions pending.",type4
+reactor operator flagged SG-4 for closer attention this swing shift; readings near upper normal band.,type2
+SG-1 parameters reviewed during night shift; readings nominal with minor fluctuation. No operator action needed.,type1
+SG-4 operating satisfactorily but with marginally elevated readings; being tracked.,type2
+Unit responding to SG-B integrity event; reactor operator coordinating with all departments.,type4
+SG-C operating satisfactorily but with marginally elevated readings; being tracked.,type2
+SG-A condition assessment pending; recent readings warrant additional evaluation.,type2
+Surveillance data for SG-3 reviewed; some parameters trending in unfavorable direction.,type2
+steam generator B condition assessment pending; recent readings warrant additional evaluation.,type2
+Plant management notified of SG-B condition; safety systems being verified by instrument tech.,type4
+auxiliary operator documented SG-C observation during current shift; data reviewed but inconclusive.,type2
+SG-3 condition assessment pending; recent readings warrant additional evaluation.,type2
+Abnormal indication on SG-2 observed by health physics technician; severity assessment ongoing.,type3
+SG-C operating with elevated parameters; decision on corrective action pending review.,type3
+SG-2 operating satisfactorily but with marginally elevated readings; being tracked.,type2
+"operations crew managing significant SG-4 event; extent being logged, recovery actions pending.",type4
+operations crew notes SG-1 parameters are in satisfactory condition based on current readings.,type1
+Leakage indication on SG-4 slightly above recent average; could be instrument drift.,type2
+SG-4 condition escalated during night shift; emergency response procedures being evaluated.,type4
+Operations responding to SG-A event; all relevant procedures being followed by health physics technician.,type4
+Unusual indication on SG-4 noted by auxiliary operator; extent of deviation being evaluated.,type3
+steam generator A readings show some variation from baseline; chemistry technician requested additional monitoring.,type2
+SG-C situation being managed per emergency guidance; chemistry technician directing response efforts.,type4
+Significant issue on SG-C identified; unit status under immediate review by management.,type4
+Abnormal indication on steam generator B confirmed by auxiliary operator; severity assessment ongoing.,type3
+Secondary-side data for SG-3 shows mild anomaly; cause not yet determined. Monitoring.,type2
+health physics technician documented SG-3 observation during this watch; data reviewed but inconclusive.,type2
+Emergency protocols activated for SG-A condition; all personnel responding as directed.,type4
+health physics technician notes SG-1 parameters are in satisfactory condition based on current readings.,type1
+steam generator C situation being managed per emergency guidance; shift supervisor directing response efforts.,type4
+Elevated readings on SG-D reported during day shift; engineering evaluation in progress.,type3
+Secondary-side data for SG-C shows mild anomaly; cause not yet determined. Monitoring.,type2
+Unit responding to SG-3 integrity event; chemistry technician coordinating with all departments.,type4
+Periodic surveillance of SG-B completed; findings within acceptable limits. No further action at this time.,type1
+SG-3 readings show some variation from baseline; instrument tech requested additional monitoring.,type2
+"shift manager managing significant SG-B event; extent being logged, recovery actions pending.",type4
+Significant adverse trend on steam generator A identified; unit status under immediate review by management.,type4
+"chemistry technician reported SG-B degradation indicator; management notified, response being planned.",type3
+Surveillance data for SG-D reviewed; some parameters trending in unfavorable direction.,type2
+shift manager flagged SG-D for closer attention this 12-hour shift; readings near upper normal band.,type2

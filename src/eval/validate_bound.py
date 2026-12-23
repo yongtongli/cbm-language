@@ -1,9 +1,9 @@
-"""Bound validation for the Case I noise sweep (Figure 6).
+"""Diagnostic for the Case I report-noise sweep (the value-gap figure itself: src/plots/plot_bound_validation.py).
 
 Plots the empirical value gap V^pi_eps(e_1) - V*_MDP(1) of the AC policies of the report-noise
 sweep (mean and std over training seeds).  The printed table also gives the observation-error
-term of the POMDP-to-MDP value bound, gamma A / (1 - gamma) * eps(theta_eps),
-where A is computed from the fully observed SG MDP and eps(theta_eps) is the attribution error
+term of the POMDP-to-MDP value bound, gamma M / (1 - gamma) * eps(theta_eps),
+where M is computed from the fully observed SG MDP and eps(theta_eps) is the attribution error
 of the noisy observation model p_eps(z|s) = (1 - eps) p(z|s) + eps mean_{j<K} p(z|j), evaluated
 on the SG expert pool (reports of state s are drawn from pool s with probability 1 - eps and
 from a uniformly chosen non-failure pool otherwise).
@@ -30,7 +30,7 @@ K = 4
 
 
 def advantage_constant(t_run, c_m, c_f, gamma, iters=5000):
-    """A = max_{s,a} [Q*(s,a) - V*(s)] of the fully observed MDP (failure: cost c_f, restored)."""
+    """M = max_{s,a} [Q*(s,a) - V*(s)] of the fully observed MDP (failure: cost c_f, restored)."""
     V = np.zeros(K)
     for _ in range(iters):
         Q = np.zeros((K, 2))
@@ -110,7 +110,7 @@ def main():
     attr = np.array([attribution_error(tm, pools, e) for e in eps_grid])
     rhs = a.gamma * A / (1 - a.gamma) * attr
     print(
-        f"A = {A:.1f}; V*_MDP(1) = {v_mdp:.1f}; attribution error at eps = 0: {attr[0]:.4f}"
+        f"M = {A:.1f}; V*_MDP(1) = {v_mdp:.1f}; attribution error at eps = 0: {attr[0]:.4f}"
     )
     print(
         pd.DataFrame(
@@ -139,7 +139,7 @@ def main():
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.grid(linestyle=":", alpha=0.4, zorder=0)
     plt.tight_layout()
-    out = Path(a.outdir) / "bound_validation.png"
+    out = Path(a.outdir) / "bound_validation_ac.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out, dpi=200, bbox_inches="tight")
     print(f"saved {out}")

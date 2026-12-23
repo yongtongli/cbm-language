@@ -1,0 +1,329 @@
+alarm_text,state
+Emergency boration initiated following SG-3 steam line high radiation alarm at 366.0 µCi/cc; emergency operating procedure entered.,type4
+Minor deposit formation suspected on steam generator A tube sheet; feedwater iron elevated at 7.94 ppb over past 2.0 weeks.,type2
+Chemistry action level 1 entry for SG-A chloride at 29.54 ppb; corrective actions per chemistry procedure initiated by shift manager.,type2
+Operators executing feed-and-bleed on steam generator B; primary inventory loss through ruptured tube at 1.4 gpm being managed.,type4
+"Secondary-side pH on SG-2 dropped to 8.8; morpholine addition adjusted, re-sampling scheduled in 4.0 hours.",type2
+Corrosion specialist assessment: stress corrosion cracking in steam generator A high-row tubes progressing 17.0% faster than predicted model.,type3
+Control room received SG-B tube leak alarm with rapid secondary-side activity spike to 98.0 µCi/cc; emergency operating procedure activated.,type4
+Shift turnover note: steam generator C situation worsening; recommend engineering review before next 12-hour shift for shutdown criteria assessment.,type3
+Chemistry specialist noted dissolved oxygen on SG-4 secondary side less than 4.18 ppb; oxygen scavenger addition proceeding normally.,type1
+SG-B primary-to-secondary leakage rate noted stable at 0.003 gpd; consistent with the 0.05 gpd action level. No operator action needed.,type1
+steam generator C heat transfer efficiency dropped 5.9% below design baseline; significant fouling or tube degradation contributing.,type3
+Control room received SG-4 tube leak alarm with rapid secondary-side activity spike to 117.0 µCi/cc; emergency operating procedure activated.,type4
+shift supervisor completed thermal performance check on steam generator B; heat transfer coefficient 99.1% of design. No further action at this time.,type1
+Primary coolant tritium activity on SG-D slightly above baseline at 1.2 times normal; not yet significant but noted in shift log.,type2
+Eddy current team logged 13.0 tubes require immediate plugging in SG-4; structural integrity margin reduced to 10.0%.,type3
+Operations restricted to 85.0% power per steam generator C tube integrity LCO; maintenance crew notified for outage planning.,type3
+Sulfate level on SG-C secondary side at 14.2 ppb; above normal operating band but below corrective action threshold. shift manager notified.,type2
+"Secondary-side specific activity on SG-D measured at 0.022 µCi/cc; elevated above normal background, source investigation initiated.",type2
+Primary coolant inventory decreasing at 1.4 gpm attributed to tube rupture on SG-1; makeup flow initiated by shift supervisor.,type4
+"SG-A tube integrity surveillance completed during this watch; all parameters green, no abnormal indication identified. Noted in shift log.",type1
+Primary-to-secondary leakage rate on SG-2 exceeded 1.6 gpm; main steam isolation initiated per EOI.,type4
+Operations entered Technical Specification action condition for steam generator C leakage; 64.0-hour completion time initiated.,type3
+Minor deposit formation suspected on steam generator B tube sheet; feedwater iron elevated at 9.23 ppb over past 3.0 weeks.,type2
+SG-C feedwater flow and steam flow balance within ±0.4%; instrumentation validated accurate by auxiliary operator during this watch.,type1
+NRC notified per 10 CFR 50.72 of significant SG-2 tube failure; event categorized as 4.0-hour notification.,type4
+"SG-2 tube integrity surveillance completed during evening shift; all parameters green, no abnormal indication identified. No further action at this time.",type1
+Secondary-side specific activity on steam generator C measured at 0.0007 µCi/cc during evening shift; normal background level.,type1
+Operations entered Technical Specification action condition for SG-1 leakage; 67.0-hour completion time initiated.,type3
+"Secondary-side chloride reading elevated at 27.99 ppb on SG-1; single-point exceedance, trend monitoring initiated by shift manager.",type2
+Minor deposit formation suspected on SG-3 tube sheet; feedwater iron elevated at 7.31 ppb over past 3.0 weeks.,type2
+auxiliary operator reports secondary-side dose rate increase near SG-A to 3.0 mrem/hr; RP survey confirmed elevated reading.,type3
+Chemistry team sampling all secondary systems post-event; radioactive contamination assessment under way following steam generator A failure.,type4
+steam generator B thermal performance index declined 0.4% from last month; within tolerance but early fouling suspected by engineering.,type2
+Pressurizer low-level alarm received during steam generator A tube rupture event at 19.0%; operators controlling level above 14.0% minimum.,type4
+Control room received SG-3 tube leak alarm with rapid secondary-side activity spike to 64.0 µCi/cc; emergency operating procedure activated.,type4
+Control room received steam generator A tube leak alarm with rapid secondary-side activity spike to 81.0 µCi/cc; emergency operating procedure activated.,type4
+Eddy current supplemental scope on SG-C: 6.0 additional tubes inspected; 2.0 show early-stage indications at 21.0% TW depth.,type2
+Sulfate level on steam generator A secondary side at 17.79 ppb; above normal operating band but below corrective action threshold. chemistry technician notified.,type2
+"ECT from last outage found 5.0 tubes on SG-D with shallow outside-diameter stress corrosion cracking, all <14.0% TW.",type2
+SG-4 leakage rate now 0.54 gpd and increasing; 21.0-minute trend rate indicates potential for further escalation.,type3
+Feedwater zinc injection on SG-C temporarily interrupted for 9.0 hours; secondary-side chemistry impact being monitored.,type2
+steam generator B primary-to-secondary leakage rate noted stable at 0.006 gpd; within the 0.05 gpd action level. No further action at this time.,type1
+Primary coolant activity on SG-D consistent with historical baseline at 0.9 µCi/cc; no step change verified.,type1
+Shift turnover note: SG-4 situation worsening; recommend engineering review before next day shift for shutdown criteria assessment.,type3
+"SG tube integrity assessment for SG-A current cycle: 1.0 tubes plugged, plugging fraction 0.5%, well below limit.",type1
+steam generator B isolation complete; affected generator depressurized to 54.0 psia and isolated from secondary steam system.,type4
+Operations restricted to 71.0% power per steam generator B tube integrity LCO; maintenance crew notified for outage planning.,type3
+Control room received steam generator A tube leak alarm with rapid secondary-side activity spike to 82.0 µCi/cc; emergency operating procedure activated.,type4
+SG blowdown grab sample from SG-3 shows sodium 0.2 ppb; comfortably within action level. Chemistry review complete. Logged for trending.,type1
+"steam generator B tube integrity surveillance completed during swing shift; all parameters green, no anomaly identified. No operator action needed.",type1
+SG-C secondary-side dose rate at 578.0 mrem/hr in steam generator building; area evacuated per instrument tech direction.,type4
+Feedwater zinc injection on SG-B temporarily interrupted for 6.0 hours; secondary-side chemistry impact being monitored.,type2
+Shift log notes slightly elevated noise on SG-4 secondary-side activity monitor at 0.008 µCi/cc; value still below alarm setpoint.,type2
+Minor deposit formation suspected on SG-2 tube sheet; feedwater iron elevated at 8.57 ppb over past 3.0 weeks.,type2
+Secondary-side radiation monitors trending upward on SG-1 at 8.0 mrem/hr; leakage source isolation requested by shift manager.,type3
+Pressurizer low-level alarm received during SG-3 tube rupture event at 20.0%; operators controlling level above 12.0% minimum.,type4
+"Secondary-side activity on steam generator B elevated at 2.4 µCi/cc N-16 equivalent; source investigation under way, primary origin suspected.",type3
+Emergency feedwater system automatically actuated following reactor trip on SG-B tube rupture event; instrument tech monitoring levels.,type4
+"SG-A primary-to-secondary leakage documented at 0.57 gpd; exceeded 0.1 gpd action level, entered TS 3.4.13 by instrument tech.",type3
+Reactor coolant system pressure declining to 2114.0 psia; operators throttling makeup to maintain pressurizer level.,type4
+"Secondary-side activity on SG-C elevated at 1.7 µCi/cc N-16 equivalent; source investigation under way, primary origin suspected.",type3
+"steam generator C tube integrity surveillance completed during swing shift; all parameters green, no anomaly identified. No operator action needed.",type1
+Zinc injection program active for steam generator A; secondary-side zinc concentration logged at 6.55 ppb target. Situation being monitored.,type1
+"ECT from last outage found 3.0 tubes on SG-B with shallow outside-diameter stress corrosion cracking, all <18.0% TW.",type2
+Quarterly SG performance review for SG-B completed by chemistry technician; all reliability indices meeting targets. No concern logged.,type1
+Operations restricted to 66.0% power per SG-4 tube integrity LCO; maintenance crew notified for outage planning.,type3
+operations crew reports faint increase in background on secondary-side radiation monitor near SG-C at 0.19 mrem/hr; being logged for trending.,type2
+Unit at cold shutdown following SG-3 tube rupture; estimated 7.0-week outage for tube plugging and inspection.,type4
+Slight 0.05 gpd increase in SG-D primary-to-secondary leakage rate noted by health physics technician during current shift; trend evaluation requested.,type2
+Secondary-side specific activity on steam generator B measured at 0.0014 µCi/cc during evening shift; normal background level.,type1
+Pressurizer low-level alarm received during SG-B tube rupture event at 19.0%; operators controlling level above 14.0% minimum.,type4
+Minor deposit formation suspected on SG-2 tube sheet; feedwater iron elevated at 7.28 ppb over past 3.0 weeks.,type2
+SG-1 anti-vibration bar inspection from last outage indicated no displacement; tube support structure intact. Logged for trending.,type1
+steam generator A tube rupture in progress; operators isolating affected generator per emergency operating procedure E-3. auxiliary operator directing response.,type4
+Sulfate level on SG-3 secondary side at 19.32 ppb; above normal operating band but below corrective action threshold. health physics technician notified.,type2
+Phosphate level on SG-1 secondary side at 1.5 ppb; inside the 2.87 ppb corrective action limit.,type1
+Outside-diameter cracking propagating toward free-span region in SG-C lower bundle; full bundle re-inspection requested by auxiliary operator.,type3
+"Secondary-side chemistry on SG-2: chloride 2.4 ppb, sulfate 4.92 ppb, pH 9.1. All values consistent with license basis. No corrective action required.",type1
+steam generator C tube rupture root cause team assembled by instrument tech; metallurgical samples from failed tube section being retrieved.,type4
+SG-B secondary-side dose rate at 681.0 mrem/hr in steam generator building; area evacuated per shift manager direction.,type4
+Eddy current baseline from last outage shows no recordable indications on steam generator B tube bundle; current plugging fraction 1.6%.,type1
+reactor operator reports secondary-side dose rate increase near SG-C to 4.0 mrem/hr; RP survey logged elevated reading.,type3
+Primary coolant activity on steam generator A consistent with historical baseline at 1.2 µCi/cc; no step change recorded.,type1
+steam generator B tube rupture in progress; operators isolating affected generator per emergency operating procedure E-3. shift manager directing response.,type4
+SG blowdown grab sample from steam generator A shows sodium 0.1 ppb; comfortably within action level. Chemistry review complete. No corrective action required.,type1
+SG-A secondary-side dose rate at 391.0 mrem/hr in steam generator building; area evacuated per chemistry technician direction.,type4
+No tube leak alarms received on SG-B during day shift; secondary-side monitors at 0.003 µCi/cc background.,type1
+Chemistry team sampling all secondary systems post-event; radioactive contamination assessment under way following SG-A failure.,type4
+Eddy current team confirmed 19.0 tubes require immediate plugging in steam generator A; structural integrity margin reduced to 15.0%.,type3
+Unit at cold shutdown following SG-C tube rupture; estimated 4.0-week outage for tube plugging and inspection.,type4
+Multiple tubes in SG-3 show deep crack indications (63.0–88.0% TW) on supplemental ECT; plugging team mobilized.,type3
+Primary-to-secondary leakage rate on SG-B exceeded 1.4 gpm; main steam isolation initiated per EOI.,type4
+Emergency response organization activated by shift supervisor at 0139; site emergency plan being implemented.,type4
+Operations entered Technical Specification action condition for SG-B leakage; 61.0-hour completion time initiated.,type3
+Shift manager declared unusual event per emergency plan following recorded SG-C tube rupture; emergency response organization activated.,type4
+Eddy current team recorded 18.0 tubes require immediate plugging in SG-D; structural integrity margin reduced to 15.0%.,type3
+"steam generator C tube integrity surveillance completed during night shift; all parameters green, no abnormal indication identified. No further action at this time.",type1
+No tube leak alarms received on SG-B during this watch; secondary-side monitors at 0.003 µCi/cc background.,type1
+SG-C heat transfer coefficient showing gradual 0.3% decline over rolling average; engineering review scheduled.,type2
+"Chemistry analysis verified throughwall leakage pathway developing on SG-4 tube in Row 3.0, Column 13.0.",type3
+SG level control on SG-B operating in automatic; narrow-range level stable at 51.56% throughout swing shift.,type1
+Unidentified primary leakage for SG-C averaging 0.011 gpd over rolling 7-day window; trend flat. No corrective action required.,type1
+"Routine blowdown on steam generator C completed; conductivity readings 0.14 µS/cm throughout, well within surveillance requirements.",type1
+Sulfate level on SG-3 secondary side at 20.29 ppb; above normal operating band but below corrective action threshold. instrument tech notified.,type2
+Operations restricted to 68.0% power per steam generator A tube integrity LCO; maintenance crew notified for outage planning.,type3
+SG level control on SG-C operating in automatic; narrow-range level stable at 48.86% throughout 12-hour shift.,type1
+"Chemistry analysis logged throughwall leakage pathway developing on SG-1 tube in Row 3.0, Column 13.0.",type3
+Outside-diameter cracking propagating toward free-span region in steam generator C lower bundle; full bundle re-inspection requested by shift supervisor.,type3
+Multiple tubes in steam generator C show deep crack indications (55.0–88.0% TW) on supplemental ECT; plugging team mobilized.,type3
+Zinc injection program active for steam generator C; secondary-side zinc concentration noted at 7.67 ppb target. Will recheck next reading.,type1
+Shift log notes slightly elevated noise on SG-3 secondary-side activity monitor at 0.009 µCi/cc; value still below alarm setpoint.,type2
+Multiple tubes in SG-A show deep crack indications (62.0–83.0% TW) on supplemental ECT; plugging team mobilized.,type3
+Operators executing feed-and-bleed on SG-1; primary inventory loss through ruptured tube at 1.9 gpm being managed.,type4
+SG-C tube rupture observed by shift supervisor; reactor trip and turbine trip executed automatically.,type4
+Minor deposit formation suspected on SG-C tube sheet; feedwater iron elevated at 8.32 ppb over past 4.0 weeks.,type2
+Zinc injection program active for SG-A; secondary-side zinc concentration validated at 11.98 ppb target. Situation being monitored.,type1
+Unidentified primary leakage for SG-3 averaging 0.013 gpd over rolling 7-day window; trend flat. No corrective action required.,type1
+2.0 tubes in SG-4 flagged during last outage ECT as 18.0% TW degradation; tracked per tube integrity assessment plan.,type2
+"shift supervisor notes steam generator C secondary-side pH 9.1, morpholine at 3.29 ppm; amine control performing as expected.",type1
+Eddy current supplemental scope on steam generator A: 5.0 additional tubes inspected; 2.0 show early-stage indications at 19.0% TW depth.,type2
+SG-B secondary-side dose rate at 637.0 mrem/hr in steam generator building; area evacuated per operations crew direction.,type4
+Post-trip stabilization complete; all safety systems responded as designed during steam generator A tube failure event.,type4
+reactor operator completed thermal performance check on steam generator C; heat transfer coefficient 99.9% of design. Logged for trending.,type1
+SG-1 blowdown conductivity intermittently elevated at 0.21 µS/cm; samples sent to lab for confirmation. Watching closely.,type2
+Significant sludge accumulation recorded on SG-B tube sheet; fouling level exceeds previous outage baseline by 36.0%.,type3
+SG-3 primary leakage rate reached 0.75 gpd during evening shift; trend is accelerating compared to prior 19.0 hours.,type3
+High radiation alarm on main steam line confirmed by shift supervisor; source identified as ruptured tube in SG-2 at 865.0 µCi/cc.,type4
+Eddy current supplemental scope on SG-B: 4.0 additional tubes inspected; 2.0 show early-stage indications at 19.0% TW depth.,type2
+Chemistry specialist validated secondary-side radioactivity on SG-B is primary-origin; tube integrity adverse trend formally documented.,type3
+Chemistry specialist validated dissolved oxygen on SG-D secondary side less than 4.73 ppb; oxygen scavenger addition proceeding normally.,type1
+Feedwater zinc injection on steam generator C temporarily interrupted for 9.0 hours; secondary-side chemistry impact being monitored.,type2
+Zinc injection program active for SG-4; secondary-side zinc concentration observed at 9.23 ppb target. No further action at this time.,type1
+Chemistry specialist confirmed secondary-side radioactivity on SG-3 is primary-origin; tube integrity deviation formally documented.,type3
+Feedwater iron content on SG-3 elevated at 8.39 ppb this week; increased sludge deposition risk flagged to chemistry by health physics technician.,type2
+"Secondary-side chemistry on SG-D: chloride 2.47 ppb, sulfate 2.16 ppb, pH 9.1. All values consistent with license basis. Situation being monitored.",type1
+operations crew reports faint increase in background on secondary-side radiation monitor near SG-C at 0.22 mrem/hr; being logged for trending.,type2
+"ECT from last outage found 3.0 tubes on steam generator C with shallow outside-diameter stress corrosion cracking, all <16.0% TW.",type2
+Secondary-side specific activity on SG-2 measured at 0.0017 µCi/cc during current shift; normal background level.,type1
+Secondary-side activity on isolated SG-B at 945.0 µCi/cc; tube throughwall failure logged by chemistry analysis.,type4
+"SG-3 steam purity test shows trace sodium at 2.6 ppb; source not yet identified, carryover not confirmed, resampling in 3.0 hours.",type2
+Emergency feedwater system automatically actuated following reactor trip on steam generator C tube rupture event; health physics technician monitoring levels.,type4
+Control room received SG-C tube leak alarm with rapid secondary-side activity spike to 163.0 µCi/cc; emergency operating procedure activated.,type4
+Primary-side temperature difference across steam generator A within design specification; heat transfer nominal at 99.8% efficiency.,type1
+SG-4 heat transfer efficiency dropped 3.2% below design baseline; significant fouling or tube degradation contributing.,type3
+Multiple tube indications above 78.0% TW depth identified in steam generator B; tube plugging cannot wait until next refueling outage.,type3
+Tube-sheet area of SG-4 inspected during evening shift; sludge deposit level estimated 7.19 g/cm² within expected range.,type1
+"Chemistry trend review: 2.0-week average cation conductivity on SG-D at 0.28 µS/cm, slightly above normal operating band.",type2
+Primary coolant activity on SG-B consistent with historical baseline at 1.1 µCi/cc; no step change verified.,type1
+"steam generator A steam purity test shows trace sodium at 2.1 ppb; source not yet identified, carryover not recorded, resampling in 3.0 hours.",type2
+Shift turnover note: steam generator A situation worsening; recommend engineering review before next current shift for shutdown criteria assessment.,type3
+Cation conductivity on SG-2 secondary side shows mild upward trend over past 59.0 hours; currently 0.21 µS/cm. Chemistry investigating.,type2
+Primary coolant inventory decreasing at 1.0 gpm attributed to tube rupture on SG-D; makeup flow initiated by health physics technician.,type4
+"Secondary-side chemistry on steam generator C: chloride 8.99 ppb, sulfate 6.18 ppb, pH 9.2. All values inside license basis. Logged for trending.",type1
+operations crew reports secondary-side dose rate increase near steam generator A to 2.0 mrem/hr; RP survey verified elevated reading.,type3
+"steam generator C tube integrity surveillance completed during evening shift; all parameters green, no abnormal indication identified. No corrective action required.",type1
+instrument tech reports faint increase in background on secondary-side radiation monitor near SG-A at 0.16 mrem/hr; being logged for trending.,type2
+Eddy current baseline from last outage shows no recordable indications on SG-3 tube bundle; current plugging fraction 1.2%.,type1
+Sulfate level on SG-2 secondary side at 17.45 ppb; above normal operating band but below corrective action threshold. instrument tech notified.,type2
+"SG tube integrity assessment for steam generator B current cycle: 3.0 tubes plugged, plugging fraction 0.7%, well below limit.",type1
+Unidentified primary leakage on SG-4 increased to 0.05 gpd; was 0.012 gpd last week. Trending upward.,type2
+"Eddy current re-inspection of 51.0 tubes on SG-4 completed; 1.0 tubes show shallow pitting indications, depth <20.0% TW.",type2
+Secondary-side radiation monitors trending upward on SG-C at 3.0 mrem/hr; leakage source isolation requested by chemistry technician.,type3
+Chemistry specialist noted secondary-side radioactivity on SG-C is primary-origin; tube integrity adverse trend formally documented.,type3
+Primary coolant inventory decreasing at 1.0 gpm attributed to tube rupture on SG-C; makeup flow initiated by instrument tech.,type4
+Multiple tubes in steam generator A show deep crack indications (58.0–83.0% TW) on supplemental ECT; plugging team mobilized.,type3
+SG-1 primary leakage rate trending at 0.101 gpd/hr rate of increase; at this rate action level 2 reached in 6.0 hours.,type3
+Secondary-side radiation monitors trending upward on SG-4 at 10.0 mrem/hr; leakage source isolation requested by shift manager.,type3
+Outside-diameter cracking propagating toward free-span region in steam generator B lower bundle; full bundle re-inspection requested by shift manager.,type3
+Chemistry team sampling all secondary systems post-event; radioactive contamination assessment under way following steam generator C failure.,type4
+Emergency feedwater system automatically actuated following reactor trip on SG-3 tube rupture event; shift supervisor monitoring levels.,type4
+SG-A tube rupture in progress; operators isolating affected generator per emergency operating procedure E-3. instrument tech directing response.,type4
+"Minor boric acid residue found near SG-B manway during walkdown by auxiliary operator; area cleaned, source under investigation. No operator action needed.",type2
+SG-2 secondary chemistry requires continuous blowdown to maintain chloride below action level 2 limit of 59.0 ppb.,type3
+SG-B tube rupture in progress; operators isolating affected generator per emergency operating procedure E-3. chemistry technician directing response.,type4
+Eddy current team confirmed 18.0 tubes require immediate plugging in SG-4; structural integrity margin reduced to 15.0%.,type3
+Emergency response organization activated by shift supervisor at 0154; site emergency plan being implemented.,type4
+SG-B secondary-side dose rate at 695.0 mrem/hr in steam generator building; area evacuated per shift supervisor direction.,type4
+All control rods verified fully inserted following reactor trip on SG-4 rupture; core in safe shutdown condition.,type4
+"Secondary-side chemistry on SG-3: chloride 7.1 ppb, sulfate 6.0 ppb, pH 9.0. All values inside license basis. Noted in shift log.",type1
+Steam line radiation monitors near SG-B reading background at 0.09 mrem/hr; no activity carryover verified by instrument tech.,type1
+Emergency diesel generators validated running and supplying vital bus loads following reactor trip on SG-1 rupture.,type4
+Post-event walkdown observed by shift supervisor; no additional leakage sources; damage confined to SG-C tube bundle.,type4
+NRC notified per 10 CFR 50.72 of significant steam generator B tube failure; event categorized as 5.0-hour notification.,type4
+Secondary-side activity on isolated SG-3 at 582.0 µCi/cc; tube throughwall failure confirmed by chemistry analysis.,type4
+"steam generator C primary-to-secondary leakage noted at 0.53 gpd; exceeded 0.1 gpd action level, entered TS 3.4.13 by shift supervisor.",type3
+Multiple tube failures identified on steam generator B during post-trip inspection; unit entering cold shutdown per auxiliary operator order.,type4
+steam generator C operating at 99.1% rated thermal power; steam pressure and temperature profile consistent with expected values.,type1
+"Routine blowdown on SG-2 completed; conductivity readings 0.17 µS/cm throughout, within normal operating band.",type1
+Primary coolant tritium activity on SG-2 slightly above baseline at 1.3 times normal; not yet significant but verified in shift log.,type2
+Plant management informed of SG-2 tube degradation status by auxiliary operator; contingency shutdown planning under way.,type3
+NRC notified per 10 CFR 50.72 of significant SG-2 tube failure; event categorized as 7.0-hour notification.,type4
+SG-1 anti-vibration bar inspection from last outage indicated no displacement; tube support structure intact. No corrective action required.,type1
+Feedwater iron content on SG-4 elevated at 10.06 ppb this week; increased sludge deposition risk flagged to chemistry by health physics technician.,type2
+"Chemistry analysis observed throughwall leakage pathway developing on SG-4 tube in Row 6.0, Column 12.0.",type3
+Primary-to-secondary identified leakage on SG-D trend requires power reduction evaluation per surveillance procedure 5.0 within 30.0 hours.,type3
+"SG-A leakage rate increased 4.0-fold since last shift; rate of change accelerating, operations crew requesting engineering evaluation.",type3
+Operations restricted to 76.0% power per SG-C tube integrity LCO; maintenance crew notified for outage planning.,type3
+Unidentified primary leakage for SG-C averaging 0.009 gpd over rolling 7-day window; trend flat. Noted in shift log.,type1
+All control rods observed fully inserted following reactor trip on SG-2 rupture; core in safe shutdown condition.,type4
+Operators executing feed-and-bleed on SG-D; primary inventory loss through ruptured tube at 1.6 gpm being managed.,type4
+Emergency response organization activated by shift supervisor at 0116; site emergency plan being implemented.,type4
+Sulfate level on SG-3 secondary side at 17.12 ppb; above normal operating band but below corrective action threshold. shift supervisor notified.,type2
+Pressurizer low-level alarm received during steam generator A tube rupture event at 18.0%; operators controlling level above 13.0% minimum.,type4
+"Eddy current re-inspection of 66.0 tubes on SG-C completed; 3.0 tubes show shallow pitting indications, depth <17.0% TW.",type2
+Multiple tube indications above 85.0% TW depth identified in SG-2; tube plugging cannot wait until next refueling outage.,type3
+Cation conductivity on SG-4 secondary side shows mild upward trend over past 59.0 hours; currently 0.27 µS/cm. Chemistry investigating.,type2
+steam generator A leakage trending upward over rolling 7.0-day average; rate of increase being evaluated against limit curves. Situation being monitored.,type2
+Primary coolant inventory decreasing at 1.2 gpm attributed to tube rupture on SG-4; makeup flow initiated by operations crew.,type4
+Outside-diameter cracking propagating toward free-span region in SG-C lower bundle; full bundle re-inspection requested by operations crew.,type3
+SG-3 isolation complete; affected generator depressurized to 91.0 psia and isolated from secondary steam system.,type4
+SG-A tube rupture logged by health physics technician; reactor trip and turbine trip executed automatically.,type4
+"Feedwater iron content on steam generator B at 2.57 ppb this night shift; within normal band, no additional sludge deposition concern.",type1
+SG-B primary-to-secondary leakage rate documented stable at 0.008 gpd; well within the 0.06 gpd action level. No operator action needed.,type1
+Secondary-side activity on isolated steam generator A at 1005.0 µCi/cc; tube throughwall failure noted by chemistry analysis.,type4
+Steam line radiation monitors near steam generator B reading background at 0.2 mrem/hr; no activity carryover verified by reactor operator.,type1
+Slight 0.05 gpd increase in SG-B primary-to-secondary leakage rate noted by health physics technician during evening shift; trend evaluation requested.,type2
+SG-2 primary-to-secondary leakage rate increased to 0.069 gpd; approaching but still below the 0.1 gpd action level. Trend monitoring initiated.,type2
+Primary-side temperature difference across SG-4 within design specification; heat transfer nominal at 99.8% efficiency.,type1
+"Chemistry trend review: 2.0-week average cation conductivity on SG-2 at 0.26 µS/cm, slightly above normal operating band.",type2
+No tube leak alarms received on SG-4 during evening shift; secondary-side monitors at 0.002 µCi/cc background.,type1
+All control rods logged fully inserted following reactor trip on SG-3 rupture; core in safe shutdown condition.,type4
+SG-4 primary leakage rate trending at 0.08 gpd/hr rate of increase; at this rate action level 2 reached in 9.0 hours.,type3
+Minor deposit formation suspected on SG-A tube sheet; feedwater iron elevated at 9.9 ppb over past 3.0 weeks.,type2
+"Secondary-side specific activity on steam generator B measured at 0.016 µCi/cc; elevated above normal background, source investigation initiated.",type2
+"Eddy current re-inspection of 52.0 tubes on SG-3 completed; 2.0 tubes show shallow pitting indications, depth <18.0% TW.",type2
+shift supervisor completed thermal performance check on steam generator C; heat transfer coefficient 99.8% of design. Situation being monitored.,type1
+Elevated tritium concentration of 2.9 times normal in steam generator C secondary coolant verified active primary-to-secondary tube leakage.,type3
+Control room received SG-B tube leak alarm with rapid secondary-side activity spike to 175.0 µCi/cc; emergency operating procedure activated.,type4
+SG-3 heat transfer efficiency dropped 5.8% below design baseline; significant fouling or tube degradation contributing.,type3
+"Chemistry trend review: 3.0-week average cation conductivity on SG-B at 0.25 µS/cm, slightly above normal operating band.",type2
+SG level control on steam generator C operating in automatic; narrow-range level stable at 50.75% throughout evening shift.,type1
+Unit at cold shutdown following SG-D tube rupture; estimated 6.0-week outage for tube plugging and inspection.,type4
+Corrosion specialist assessment: stress corrosion cracking in SG-2 high-row tubes progressing 28.0% faster than predicted model.,type3
+Tube-sheet area of SG-B inspected during 12-hour shift; sludge deposit level estimated 5.2 g/cm² within expected range.,type1
+"Chemistry trend review: 2.0-week average cation conductivity on steam generator B at 0.23 µS/cm, slightly above normal operating band.",type2
+steam generator A secondary-side dose rate at 597.0 mrem/hr in steam generator building; area evacuated per operations crew direction.,type4
+SG-4 heat transfer efficiency dropped 3.1% below design baseline; significant fouling or tube degradation contributing.,type3
+reactor operator completed thermal performance check on SG-3; heat transfer coefficient 99.4% of design. Logged for trending.,type1
+Tube-to-tube-sheet weld area on SG-C shows 5.0 multiple ECT indications; expanded inspection scope authorized by engineering.,type3
+Plant management informed of SG-4 tube degradation status by reactor operator; contingency shutdown planning under way.,type3
+SG-1 primary-to-secondary leakage rate increased to 0.077 gpd; approaching but still below the 0.11 gpd action level. Trend monitoring initiated.,type2
+Zinc injection program active for SG-C; secondary-side zinc concentration recorded at 5.25 ppb target. No further action at this time.,type1
+Elevated tritium concentration of 3.1 times normal in SG-D secondary coolant noted active primary-to-secondary tube leakage.,type3
+ECT supplemental inspection on SG-4 found 17.0 tubes with crack indications exceeding 50.0% TW; plugging in progress.,type3
+SG-2 heat transfer efficiency dropped 5.2% below design baseline; significant fouling or tube degradation contributing.,type3
+steam generator C secondary-side dose rate at 675.0 mrem/hr in steam generator building; area evacuated per auxiliary operator direction.,type4
+SG-C leakage trending upward over rolling 7.0-day average; rate of increase being evaluated against limit curves. No further action at this time.,type2
+steam generator B tube rupture documented by shift manager; reactor trip and turbine trip executed automatically.,type4
+SG-D operating at 99.1% rated thermal power; steam pressure and temperature profile consistent with expected values.,type1
+Emergency response organization activated by health physics technician at 0041; site emergency plan being implemented.,type4
+Slight 0.06 gpd increase in SG-3 primary-to-secondary leakage rate noted by shift manager during current shift; trend evaluation requested.,type2
+instrument tech noting gradual increase in frequency of chemistry adjustments on SG-3 secondary side over past 20.0 days.,type2
+steam generator A feedwater flow and steam flow balance within ±0.3%; instrumentation confirmed accurate by reactor operator during evening shift.,type1
+Unidentified primary leakage for SG-D averaging 0.007 gpd over rolling 7-day window; trend flat. Logged for trending.,type1
+SG-1 primary leakage rate trending at 0.068 gpd/hr rate of increase; at this rate action level 2 reached in 9.0 hours.,type3
+Primary coolant inventory decreasing at 1.2 gpm attributed to tube rupture on SG-2; makeup flow initiated by health physics technician.,type4
+"Chemistry analysis noted throughwall leakage pathway developing on steam generator B tube in Row 4.0, Column 19.0.",type3
+Sulfate level on SG-2 secondary side at 20.38 ppb; above normal operating band but below corrective action threshold. instrument tech notified.,type2
+"SG tube integrity assessment for steam generator B current cycle: 2.0 tubes plugged, plugging fraction 0.9%, well below limit.",type1
+Unidentified primary leakage on SG-C increased to 0.037 gpd; was 0.013 gpd last week. Trending upward.,type2
+Minor deposit formation suspected on SG-B tube sheet; feedwater iron elevated at 7.88 ppb over past 3.0 weeks.,type2
+ECT supplemental inspection on steam generator B found 8.0 tubes with crack indications exceeding 41.0% TW; plugging in progress.,type3
+Elevated tritium concentration of 3.0 times normal in steam generator C secondary coolant logged active primary-to-secondary tube leakage.,type3
+SG blowdown grab sample from steam generator A shows sodium 0.4 ppb; in line with action level. Chemistry review complete. Situation being monitored.,type1
+"Secondary-side activity monitor alarm received on steam generator A; alarm validated at 2.0 µCi/cc, cause attributed to primary leakage.",type3
+Unidentified primary leakage for SG-D averaging 0.013 gpd over rolling 7-day window; trend flat. No operator action needed.,type1
+steam generator B blowdown conductivity intermittently elevated at 0.26 µS/cm; samples sent to lab for confirmation. Watching closely.,type2
+High radiation alarm on main steam line noted by instrument tech; source identified as ruptured tube in SG-C at 1683.0 µCi/cc.,type4
+"ECT from last outage found 3.0 tubes on SG-D with shallow outside-diameter stress corrosion cracking, all <12.0% TW.",type2
+Multiple tubes in SG-A show deep crack indications (69.0–87.0% TW) on supplemental ECT; plugging team mobilized.,type3
+Multiple tubes in steam generator B show deep crack indications (56.0–88.0% TW) on supplemental ECT; plugging team mobilized.,type3
+"Iodine-131 detected in secondary steam sample from SG-C at 0.3 µCi/cc; elevated above action level, source attribution under way.",type3
+"Chemistry analysis observed throughwall leakage pathway developing on SG-A tube in Row 6.0, Column 17.0.",type3
+auxiliary operator reports secondary-side dose rate increase near SG-2 to 3.0 mrem/hr; RP survey recorded elevated reading.,type3
+SG-3 tube rupture in progress; operators isolating affected generator per emergency operating procedure E-3. reactor operator directing response.,type4
+Steam purity test on SG-C shows cation conductivity 0.1 µS/cm; well within normal operating band. Noted in shift log.,type1
+Quarterly SG performance review for steam generator B completed by shift manager; all reliability indices meeting targets. No issue logged.,type1
+Emergency response organization activated by shift supervisor at 0158; site emergency plan being implemented.,type4
+Operators executing feed-and-bleed on steam generator A; primary inventory loss through ruptured tube at 0.7 gpm being managed.,type4
+"Secondary-side chemistry on SG-A: chloride 4.33 ppb, sulfate 2.65 ppb, pH 9.2. All values inside administrative limits. Logged for trending.",type1
+"Minor boric acid residue found near SG-2 manway during walkdown by auxiliary operator; area cleaned, source under investigation. Will recheck next reading.",type2
+SG level control on SG-3 operating in automatic; narrow-range level stable at 48.52% throughout swing shift.,type1
+SG blowdown grab sample from SG-4 shows sodium 0.2 ppb; inside action level. Chemistry review complete. No further action at this time.,type1
+"Minor boric acid residue found near SG-4 manway during walkdown by operations crew; area cleaned, source under investigation. No further action at this time.",type2
+"Routine blowdown on SG-4 completed; conductivity readings 0.11 µS/cm throughout, within technical specification limits.",type1
+Primary-to-secondary leakage rate on SG-4 exceeded 1.1 gpm; main steam isolation initiated per EOI.,type4
+"Secondary-side specific activity on SG-2 measured at 0.013 µCi/cc; elevated above normal background, source investigation initiated.",type2
+"Outside-diameter intergranular attack identified on 2.0 tubes in SG-2 during supplemental ECT; depth 10.0% TW, being monitored.",type2
+SG-D heat transfer efficiency dropped 5.2% below design baseline; significant fouling or tube degradation contributing.,type3
+steam generator C tube rupture in progress; operators isolating affected generator per emergency operating procedure E-3. shift supervisor directing response.,type4
+Post-event walkdown documented by shift manager; no additional leakage sources; damage confined to SG-4 tube bundle.,type4
+"Chemistry analysis recorded throughwall leakage pathway developing on SG-3 tube in Row 6.0, Column 18.0.",type3
+NRC notified per 10 CFR 50.72 of significant steam generator C tube failure; event categorized as 7.0-hour notification.,type4
+"auxiliary operator notes steam generator A secondary-side pH 9.1, morpholine at 3.81 ppm; amine control performing as expected.",type1
+"Eddy current re-inspection of 60.0 tubes on SG-2 completed; 1.0 tubes show shallow pitting indications, depth <19.0% TW.",type2
+Sulfate level on SG-A secondary side at 18.97 ppb; above normal operating band but below corrective action threshold. shift manager notified.,type2
+chemistry technician reports secondary-side dose rate increase near SG-A to 4.0 mrem/hr; RP survey logged elevated reading.,type3
+Phosphate level on steam generator A secondary side at 1.4 ppb; consistent with the 2.32 ppb corrective action limit.,type1
+Eddy current team documented 21.0 tubes require immediate plugging in steam generator A; structural integrity margin reduced to 14.0%.,type3
+SG-C primary leakage rate reached 0.72 gpd during night shift; trend is accelerating compared to prior 19.0 hours.,type3
+Primary-to-secondary leakage rate on steam generator B exceeded 1.8 gpm; main steam isolation initiated per EOI.,type4
+"Eddy current re-inspection of 73.0 tubes on SG-D completed; 2.0 tubes show shallow pitting indications, depth <17.0% TW.",type2
+Zinc injection program active for SG-4; secondary-side zinc concentration recorded at 6.9 ppb target. No corrective action required.,type1
+SG-D tube rupture observed by shift manager; reactor trip and turbine trip executed automatically.,type4
+"health physics technician notes SG-D secondary-side pH 9.2, morpholine at 3.51 ppm; amine control performing as expected.",type1
+Chemistry action level 1 entry for SG-4 chloride at 26.48 ppb; corrective actions per chemistry procedure initiated by shift supervisor.,type2
+Emergency boration initiated following SG-1 steam line high radiation alarm at 798.0 µCi/cc; emergency operating procedure entered.,type4
+"shift supervisor notes SG-B secondary-side pH 9.1, morpholine at 3.66 ppm; amine control performing as expected.",type1
+steam generator C heat transfer coefficient showing gradual 0.3% decline over rolling average; engineering review scheduled.,type2
+auxiliary operator completed thermal performance check on SG-A; heat transfer coefficient 99.7% of design. Noted in shift log.,type1
+Emergency boration initiated following SG-C steam line high radiation alarm at 294.0 µCi/cc; emergency operating procedure entered.,type4
+Steam line radiation monitors near SG-C reading background at 0.11 mrem/hr; no activity carryover observed by operations crew.,type1
+Feedwater iron content on steam generator C elevated at 10.4 ppb this week; increased sludge deposition risk flagged to chemistry by health physics technician.,type2
+ECT supplemental inspection on SG-C found 10.0 tubes with crack indications exceeding 43.0% TW; plugging in progress.,type3
+Primary-to-secondary leakage rate on steam generator C exceeded 1.6 gpm; main steam isolation initiated per EOI.,type4
+Operations restricted to 77.0% power per steam generator B tube integrity LCO; maintenance crew notified for outage planning.,type3
+Elevated tritium concentration of 2.0 times normal in steam generator C secondary coolant validated active primary-to-secondary tube leakage.,type3
+Operations restricted to 67.0% power per SG-D tube integrity LCO; maintenance crew notified for outage planning.,type3
+Outside-diameter cracking propagating toward free-span region in SG-B lower bundle; full bundle re-inspection requested by shift supervisor.,type3
+Sulfate level on SG-4 secondary side at 19.6 ppb; above normal operating band but below corrective action threshold. instrument tech notified.,type2
+steam generator C heat transfer efficiency dropped 5.8% below design baseline; significant fouling or tube degradation contributing.,type3
+Eddy current baseline from last outage shows no recordable indications on SG-2 tube bundle; current plugging fraction 3.1%.,type1
+SG-1 primary leakage rate trending at 0.094 gpd/hr rate of increase; at this rate action level 2 reached in 8.0 hours.,type3
+SG blowdown grab sample from SG-2 shows sodium 0.4 ppb; within action level. Chemistry review complete. No operator action needed.,type1
+steam generator C isolation complete; affected generator depressurized to 70.0 psia and isolated from secondary steam system.,type4
+Primary-to-secondary identified leakage on SG-B trend requires power reduction evaluation per surveillance procedure 4.0 within 26.0 hours.,type3
+Steam line radiation monitors near SG-A reading background at 0.19 mrem/hr; no activity carryover observed by chemistry technician.,type1
+Minor deposit formation suspected on steam generator B tube sheet; feedwater iron elevated at 8.8 ppb over past 3.0 weeks.,type2
