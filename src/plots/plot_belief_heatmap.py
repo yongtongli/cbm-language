@@ -126,7 +126,9 @@ def plot_panel(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seed", type=int, default=5)
+    # seed 33: among seeds 0-279 whose always-run episode visits states 1-4 in 12-30 steps, the one whose
+    # argmax-match rates (1.000 / 0.905 / 0.571) are closest to the 500-episode means (0.996 / 0.888 / 0.564)
+    ap.add_argument("--seed", type=int, default=33)
     ap.add_argument("--max_horizon", type=int, default=120)
     ap.add_argument("--n_episodes", type=int, default=1)
     ap.add_argument("--outdir", type=str, default="outputs")
