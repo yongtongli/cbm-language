@@ -1,12 +1,12 @@
-"""Evaluate one AC policy of the Case I language-informativeness sweep (Figures 5 and 6).
+"""Evaluate one AC policy of the Case I report-noise sweep (policy-map and value-gap figures).
 
-The policy trained with noise probability eps is evaluated in the
-SG simulator with the same noise.  --noise report (default): with probability eps a report is
-drawn independently of the state and the filter uses the mixture likelihood; --noise uniform:
-with probability eps the filter replaces the likelihood by the uniform one.  The P(maintain) threshold is selected on
-validation rollouts (env seed val_seed + seed); test rollouts with env seed 20000 + seed give the
-mean total cost, and rollouts with env seed seed + 1 the mean discounted cost from the initial
-belief, V(b_0).  The offline training data use env seed = seed.
+The policy trained with noise level eps is evaluated with the same noise. With --noise report
+(default), a report is drawn independently of the state with probability eps, and the filter
+uses the mixture likelihood. With --noise uniform, the filter instead replaces the likelihood
+by a uniform one with probability eps.
+
+Env seeds: the offline data use seed, the threshold is tuned with val_seed + seed, the mean
+total cost comes from 20000 + seed, and V(b_0) from seed + 1.
 
     python src/eval/eval_noise_sweep.py --eps 0.25 --seed 42 --ckpt outputs/sg_rnoise/ac_e0.25_s42/policy_net.pt \
         --out_csv outputs/sg_rnoise/eval_e0.25_s42.csv
@@ -49,7 +49,7 @@ def main():
     ap.add_argument("--val_episodes", type=int, default=100)
     ap.add_argument("--val_seed", type=int, default=10042)
     ap.add_argument("--test_seed_offset", type=int, default=20000,
-                    help="cost test env seed = seed + offset; the offline data use env seed = seed")
+                    help="cost test env seed is seed + offset, the offline data use env seed = seed")
     ap.add_argument("--horizon", type=int, default=200)
     ap.add_argument("--gamma", type=float, default=0.98)
     ap.add_argument(

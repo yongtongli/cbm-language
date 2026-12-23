@@ -1,12 +1,10 @@
-"""Diagnostic for the Case I report-noise sweep (the value-gap figure itself: src/plots/plot_bound_validation.py).
+"""Diagnostic plot for the Case I report-noise sweep. The paper figure is made by
+src/plots/plot_bound_validation.py.
 
-Plots the empirical value gap V^pi_eps(e_1) - V*_MDP(1) of the AC policies of the report-noise
-sweep (mean and std over training seeds).  The printed table also gives the observation-error
-term of the POMDP-to-MDP value bound, gamma M / (1 - gamma) * eps(theta_eps),
-where M is computed from the fully observed SG MDP and eps(theta_eps) is the attribution error
-of the noisy observation model p_eps(z|s) = (1 - eps) p(z|s) + eps mean_{j<K} p(z|j), evaluated
-on the SG expert pool (reports of state s are drawn from pool s with probability 1 - eps and
-from a uniformly chosen non-failure pool otherwise).
+Plots the value gap V(e_1) - V*_MDP(1) of the AC policies, mean and std over training seeds.
+The printed table adds the observation-error term of the value bound,
+gamma M / (1 - gamma) * eps(theta), with the attribution error computed for the noisy
+model p_eps(z|s) = (1 - eps) p(z|s) + eps mean_{j<K} p(z|j) on the informative pool.
 
     python src/eval/validate_bound.py --outdir outputs/sg_plots
 """
@@ -110,7 +108,7 @@ def main():
     attr = np.array([attribution_error(tm, pools, e) for e in eps_grid])
     rhs = a.gamma * A / (1 - a.gamma) * attr
     print(
-        f"M = {A:.1f}; V*_MDP(1) = {v_mdp:.1f}; attribution error at eps = 0: {attr[0]:.4f}"
+        f"M = {A:.1f}, V*_MDP(1) = {v_mdp:.1f}, attribution error at eps = 0: {attr[0]:.4f}"
     )
     print(
         pd.DataFrame(

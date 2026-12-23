@@ -1,12 +1,11 @@
-"""Optimal-POMDP value gap for the Case I report-noise sweep (optimal-policy curve of the value-gap figure).
+"""Optimal-policy curve of the value-gap figure (Case I report-noise sweep).
 
-For each rho, solves by grid value iteration the POMDP whose reports follow the fitted Student-t
-p_theta(z|s) mixed with report noise, p_rho(z|s) = (1 - rho) p_theta(z|s) + rho mean_{j<K} p_theta(z|j),
-and whose filter uses the same p_rho, so V*_theta(b_0) is the quantity bounded by the theorem.
-Reports are represented by M samples per state drawn from the fitted Student-t in PCA space
-(--reports sample) or by the empirical pool (--reports pool). Dynamics: true T (--dynamics true,
-the simulator's) or the estimated T_bel (--dynamics est). Finite horizon H = 200 (as the AC curve)
-from V = 0; the MDP baseline is the H-step optimum of the fully observed MDP with the same dynamics.
+For each rho, grid value iteration solves the POMDP whose reports and filter both use
+p_rho(z|s) = (1 - rho) p_theta(z|s) + rho mean_{j<K} p_theta(z|j), the quantity bounded by
+the theorem. Reports are M samples per state from the fitted Student-t (--reports sample) or
+the report pool (--reports pool). --dynamics true uses the simulator's T, --dynamics est uses
+T_bel. The horizon is H = 200, as for the AC curve, and the MDP baseline is the H-step optimum
+of the fully observed MDP with the same dynamics.
 
     python src/eval/vi_bound_curve.py --sample_seed 0 --out_csv outputs/sg_vi/bound_vi_s0.csv
 """
@@ -59,7 +58,7 @@ def report_table(raw, tm, mode, M, rho, rng):
             ll.append(loglik_z(tm, z))
             src.append(np.full(M, s))
         ll, src = np.vstack(ll), np.concatenate(src)
-        own = np.full(len(src), 1.0 / M)                 # P(sample | its own state's component)
+        own = np.full(len(src), 1.0 / M)                 # P(sample | its own state)
     else:
         rows = []
         for s in range(3):
@@ -72,7 +71,7 @@ def report_table(raw, tm, mode, M, rho, rng):
     lik = np.exp(ll - ll.max(1, keepdims=True))
     L = (1 - rho) * lik + rho * lik.mean(1, keepdims=True)
     onehot = np.eye(3)[src]
-    Pz = own[:, None] * ((1 - rho) * onehot + rho / 3.0)   # report state = true w.p. 1-rho, else uniform
+    Pz = own[:, None] * ((1 - rho) * onehot + rho / 3.0)   # true state w.p. 1 - rho, else uniform
     return Pz, L
 
 
@@ -141,7 +140,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = ["reports,dynamics,M,sample_seed,grid,rho,v_pomdp,v_mdp,gap"]
     for rho in [float(x) for x in a.rhos.split(",")]:
-        rng = np.random.default_rng(a.sample_seed)          # common random numbers across rho
+        rng = np.random.default_rng(a.sample_seed)          # same samples for every rho
         Pz, L = report_table(raw, tm, a.reports, a.M, rho, rng)
         v = solve(t, Pz, L, raw.c_maintenance, raw.c_failure, a.gamma, a.grid, a.horizon)
         lines.append(f"{a.reports},{a.dynamics},{a.M},{a.sample_seed},{a.grid},{rho},{v:.3f},{v_mdp:.3f},{v - v_mdp:.3f}")

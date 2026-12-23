@@ -1,7 +1,8 @@
-"""Value-gap figure: value gap V(b_0) - V*_MDP(1) of the learned AC policies (report-noise sweep,
-src/eval/eval_noise_sweep.py) and of the optimal POMDP policy (src/eval/vi_bound_curve.py).
-Error bars: standard deviation across training seeds (AC) and range over the report samples
-(optimal policy).  Reads saved CSVs only.
+"""Value-gap figure: V(b_0) - V*_MDP(1) for the AC policies (eval_noise_sweep.py) and the
+optimal POMDP policy (vi_bound_curve.py), read from saved CSVs.
+
+Error bars show the std across training seeds for AC and the range over report samples for
+the optimal policy.
 
     python src/plots/plot_bound_validation.py --outdir outputs/sg_plots
 """

@@ -48,7 +48,7 @@ def load_pool_texts(paths):
 
 
 def stratified_subsample(texts, labels, n, seed):
-    """Keep n labelled observations, stratified by state (labelled-sample-size study)."""
+    """Keep n labeled reports, stratified by state (labeled-sample-size study)."""
     if n is None or n >= len(texts):
         return texts, labels
     from sklearn.model_selection import train_test_split
@@ -106,7 +106,7 @@ def main() -> None:
         "--precache_csv",
         action="append",
         default=[],
-        help="additional rollout-pool CSV to embed and store in the final artifact; repeatable",
+        help="extra report-pool CSV whose embeddings are stored in the model file (repeatable)",
     )
     parser.add_argument("--emission", choices=EMISSIONS, default="tied_student")
     parser.add_argument("--voyage_model", default="voyage-3")
@@ -122,7 +122,7 @@ def main() -> None:
         "--state_scale",
         action="store_true",
         default=True,
-        help="tied_student + em only: per-state scale Sigma_s = c_s Sigma (default; ignored otherwise)",
+        help="per-state scale c_s Sigma (default, tied_student with EM only)",
     )
     parser.add_argument(
         "--no_state_scale", dest="state_scale", action="store_false",
@@ -131,7 +131,7 @@ def main() -> None:
     parser.add_argument(
         "--state_nu",
         action="store_true",
-        help="tied_student EM only: estimate nu per state (ECME); --nu is the start value",
+        help="estimate nu per state by ECME, starting from --nu (tied_student with EM only)",
     )
     parser.add_argument("--components", type=int, default=4, help="gmm only")
     parser.add_argument(

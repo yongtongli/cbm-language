@@ -67,7 +67,7 @@ def main():
                 cost_seq = torch.tensor(cost_data[idx], dtype=torch.float32)
                 c_scaled = cost_seq / max(args.cost_scale, 1e-8)
 
-                # ---- value network: compute returns & train ------------------
+                # value update
                 with torch.no_grad():
                     vals = vnet(obs_seq).squeeze(-1)
 
@@ -86,20 +86,18 @@ def main():
                 torch.nn.utils.clip_grad_norm_(vnet.parameters(), 1.0)
                 opt_v.step()
 
-                # ---- AWR policy update ---------------------------------------
+                # AWR policy update. Costs are minimized, so a negative advantage gets a
+                # large weight. Clamping keeps the weights bounded.
                 adv = (returns_t - vals).detach()
-                # For cost min: negative advantage = good action → high weight
-                # Clamp raw adv to prevent extreme weights
                 adv_clamp = adv.clamp(-5.0, 5.0)
                 awr_w = torch.exp(-adv_clamp / args.awr_beta)
-                awr_w = (awr_w / awr_w.mean()).detach()  # normalize by mean
+                awr_w = (awr_w / awr_w.mean()).detach()
 
                 logits_all = pnet(obs_seq)
                 dist_all = torch.distributions.Categorical(logits=logits_all)
                 logps_t = dist_all.log_prob(act_seq)
                 ents_t = dist_all.entropy()
 
-                # Minimize weighted negative log-prob (maximize weighted likelihood)
                 pi_loss = -(awr_w * logps_t).mean() - args.entropy_coef * ents_t.mean()
                 opt_pi.zero_grad()
                 pi_loss.backward()

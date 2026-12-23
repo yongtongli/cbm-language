@@ -177,12 +177,11 @@ def main():
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
 
-    # ---- load dataset -------------------------------------------------------
     data = np.load(args.dataset)
     obs_data = data["obs"]  # (N, H, obs_dim)
     act_data = data["actions"]  # (N, H)
     cost_data = data["costs"]  # (N, H)
-    logp_b_data = data["logp_b"]  # (N, H)  behavior log-probs
+    logp_b_data = data["logp_b"]  # (N, H) behavior log-probs
     N, H, obs_dim = obs_data.shape
     print(f"Loaded dataset: {N} episodes × {H} steps, obs_dim={obs_dim}")
 

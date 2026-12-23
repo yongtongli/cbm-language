@@ -22,7 +22,7 @@ from env import (
     DEFAULT_VAGUE_POOL,
 )
 
-# Run from the repo root after run_sg.sh so these match its outputs/ layout.
+# Run from the repo root after run_sg.sh.
 SG_LABELED = DEFAULT_LABELED
 SG_EXPERT = DEFAULT_EXPERT
 SG_VAGUE = DEFAULT_VAGUE_POOL

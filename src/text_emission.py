@@ -1,33 +1,19 @@
-"""Generative text-emission models p(x | s).
+"""State-conditional emission models p(x | s) for text reports.
 
-The POMDP observation is x = PCA(f(o)), where f is the frozen Voyage embedding
-of the text o.  An emission model gives the density p(x | s) for each of the
-four degradation states, and the belief filter consumes log p(x | s) directly.
+A report o is embedded with Voyage and projected by PCA, x = PCA(f(o)). The belief filter
+uses log p(x | s) for the four degradation states. Three model families are available.
 
-Two emission families are supported:
+tied_student (main method)
+    Multivariate Student-t with state means mu_s and a shared shape matrix Sigma. With
+    state_scale=True (EM only), state s has scale matrix c_s Sigma, with the c_s
+    normalized to geometric mean 1. The heavy tails keep the filter from becoming
+    overconfident on reports far from every state.
 
-``tied_gaussian`` (Gaussian-HMM literature baseline)
-    p(x | s) = N(x; mu_s, Sigma) with one covariance shared by all states
-    (the generative model behind linear discriminant analysis / PLDA).
-    Sigma is estimated from within-state residuals with Ledoit-Wolf shrinkage.
-    Sharing Sigma pools all observations for the within-state variability, so
-    log-likelihood ratios between states are linear in x.
+tied_gaussian (baseline)
+    N(mu_s, Sigma) with one covariance for all states, estimated with Ledoit-Wolf shrinkage.
 
-``tied_student`` (main method)
-    p(x | s) = t_nu(x; mu_s, Sigma): the same location / shared scale as
-    ``tied_gaussian`` with a heavy-tailed multivariate Student-t (nu = 5 by
-    default).  Log-likelihood ratios grow logarithmically rather than
-    quadratically in Mahalanobis distance, which bounds over-confidence on
-    text far from every state (robust modelling, Lange, Little & Taylor 1989).
-    With ``state_scale=True`` (requires fit_method="em") each state has its own
-    scalar scale, Sigma_s = c_s Sigma, normalised so that prod_s c_s = 1: the
-    shape of the within-state variability is shared, its size is not.
-
-``gmm`` (GMM-HMM literature baseline)
-    p(x | s) = sum_m pi_sm N(x; mu_sm, Sigma_sm), one Gaussian mixture per state.
-
-No discriminative classifier is trained or queried.  A legacy Voyage artifact
-may be supplied only to migrate its already-computed embedding cache.
+gmm (baseline)
+    A separate Gaussian mixture for each state.
 """
 
 from __future__ import annotations
@@ -91,7 +77,7 @@ class TextEmissionModel:
         self.nu = float(nu)  # tied_student only
         if fit_method not in ("moment", "em"):
             raise ValueError(f"unsupported fit_method: {fit_method}")
-        self.fit_method = fit_method  # tied_student only: moment or EM
+        self.fit_method = fit_method  # tied_student only
         if state_scale and not (emission == "tied_student" and fit_method == "em"):
             raise ValueError(
                 "state_scale requires emission='tied_student' and fit_method='em'"
@@ -101,7 +87,7 @@ class TextEmissionModel:
             raise ValueError(
                 "state_nu requires emission='tied_student' and fit_method='em'"
             )
-        self.state_nu = bool(state_nu)  # nu_s estimated per state by ECME
+        self.state_nu = bool(state_nu)  # per-state nu, fitted by ECME
         self.labels = TYPE_ORDER.copy()
 
         self._cache: Dict[str, np.ndarray] = {}
@@ -226,16 +212,14 @@ class TextEmissionModel:
     def _fit_student_em(
         self, x: np.ndarray, y: np.ndarray, max_iter: int = 2000, tol: float = 1e-9
     ) -> None:
-        """EM for the tied Student-t, from the moment estimates.
+        """EM for the tied Student-t, started from the moment estimates.
 
-        E-step: w_i = (nu_{y_i} + d) / (nu_{y_i} + m_i / c_{y_i}),
-                m_i = (z_i - mu_{y_i})' Sigma^{-1} (z_i - mu_{y_i}).
-        M-step: weighted state means; with state_scale, c_s = mean_{i in s}(w_i m_i) / d
-        normalised to geometric mean 1; Ledoit-Wolf shrinkage of the weighted
-        within-state scatter (1/n) sum_i (w_i / c_{y_i}) r_i r_i'.
-        With state_nu, an ECME step then sets each nu_s to the maximiser of the observed-data
-        likelihood of state s given the updated mu_s, c_s and Sigma (Liu and Rubin, 1995).
-        Without state_scale / state_nu, all c_s = 1 / nu_s = nu.
+        E-step: w_i = (nu + d) / (nu + m_i / c_{y_i}), where m_i is the squared Mahalanobis
+        distance of z_i to its state mean under Sigma.
+        M-step: weighted state means, then c_s = mean_{i in s}(w_i m_i) / d rescaled to
+        geometric mean 1 (only with state_scale), then Sigma from the weighted within-state
+        scatter with Ledoit-Wolf shrinkage. With state_nu, an ECME step also refits each
+        nu_s (Liu and Rubin, 1995).
         """
         d, K = x.shape[1], len(TYPE_ORDER)
         mu, cov, c, nu = self._means, self._cov, np.ones(K), np.full(K, self.nu)
@@ -329,7 +313,7 @@ class TextEmissionModel:
         return -0.5 * (d * np.log(2.0 * np.pi) + self._logdet) - 0.5 * out
 
     def log_likelihood(self, text: str) -> np.ndarray:
-        # Memoised per text: rollout pools are finite and inference is deterministic.
+        # Cached per text, since rollouts draw from a finite pool.
         memo = self.__dict__.setdefault("_memo", {})
         if text not in memo:
             memo[text] = self.log_likelihood_batch([text])[0]
@@ -338,7 +322,7 @@ class TextEmissionModel:
     def posterior_batch(
         self, texts: Iterable[str], prior: Optional[np.ndarray] = None
     ) -> np.ndarray:
-        """Diagnostic posterior; the online filter uses log_likelihood directly."""
+        """Posterior under a given prior, for diagnostics. The filter uses log_likelihood."""
         log_lik = self.log_likelihood_batch(texts)
         if prior is None:
             prior = np.ones(4, dtype=np.float64) / 4.0

@@ -1,17 +1,10 @@
-"""
-Belief state heatmap over time — SG language condition comparison.
+"""Belief heatmaps for the informative, vague and no-language conditions (Case I).
 
-4 rows (s1..s4) x T columns (time steps), color = belief probability.
-Red line = true hidden state.
-Three panels side by side: informative / vague / no language.
+Each panel shows b_t(s) for states 1-4 over time, with the true state as a red line. The
+three panels share the simulator seed, so the state path is the same and only the reports
+differ.
 
-All three share the same simulator seed and therefore the same state trajectory;
-each language condition draws reports from its own text pool.
-
-Usage:
-    python plot_belief_heatmap.py
-    python plot_belief_heatmap.py --seed 7
-    python plot_belief_heatmap.py --n_episodes 5
+    python src/plots/plot_belief_heatmap.py --outdir outputs/sg_plots
 """
 
 from __future__ import annotations
@@ -126,8 +119,8 @@ def plot_panel(
 
 def main():
     ap = argparse.ArgumentParser()
-    # seed 33: among seeds 0-279 whose always-run episode visits states 1-4 in 12-30 steps, the one whose
-    # argmax-match rates (1.000 / 0.905 / 0.571) are closest to the 500-episode means (0.996 / 0.888 / 0.564)
+    # Seed 33 is the episode (among seeds 0-279 that reach state 4 through states 1-3 in 12-30
+    # steps) whose match rates are closest to the 500-episode means.
     ap.add_argument("--seed", type=int, default=33)
     ap.add_argument("--max_horizon", type=int, default=120)
     ap.add_argument("--n_episodes", type=int, default=1)
@@ -159,7 +152,6 @@ def main():
             "font.family": "DejaVu Sans",
         }
     )
-    # three panels side by side, each wide enough for one column per time step
     fig, axes = plt.subplots(1, 3, figsize=(20.0, 4.3), gridspec_kw={"wspace": 0.05})
 
     for ci, cond in enumerate(COND_KEYS):

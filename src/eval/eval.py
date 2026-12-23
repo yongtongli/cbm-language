@@ -1,19 +1,12 @@
-"""
-Unified evaluation for all algorithms.
+"""Evaluate trained policies under the informative, vague and no-language conditions.
 
-Usage:
-    python eval.py --algo dqn --with_ckpt outputs/dqn_lang/q_net.pt \
-                              --without_ckpt outputs/dqn_nolang/q_net.pt \
-                              --outdir outputs/eval_dqn
+    python src/eval/eval.py --algo ac --with_ckpt outputs/sg_ac_lang/policy_net.pt \
+        --vague_ckpt outputs/sg_ac_vague/policy_net.pt \
+        --without_ckpt outputs/sg_ac_nolang/policy_net.pt \
+        --tune_thresholds --outdir outputs/sg_eval_ac
 
-    python eval.py --algo ppo --with_ckpt outputs/ppo_lang/policy_net.pt \
-                              --without_ckpt outputs/ppo_nolang/policy_net.pt \
-                              --outdir outputs/eval_ppo
-
-Same for --algo ac and --algo sac.
-
-For DQN  : model is QNet,    greedy = argmin Q
-For others: model is PolicyNet, greedy = argmax logits
+A policy maintains when P(maintain) exceeds a threshold tuned on validation rollouts, or
+takes the argmax action without one. --algo dqn takes a Q-network and picks argmin Q.
 """
 
 import sys
@@ -38,9 +31,6 @@ from env import (
 from models import PolicyNet, QNet
 
 
-# ---------------------------------------------------------------------------
-# Greedy action selection
-# ---------------------------------------------------------------------------
 @torch.no_grad()
 def select_action(model, obs: np.ndarray, algo: str, action_threshold=None) -> int:
     x = torch.tensor(obs, dtype=torch.float32).unsqueeze(0)
@@ -53,9 +43,6 @@ def select_action(model, obs: np.ndarray, algo: str, action_threshold=None) -> i
     return int(out.argmax(1).item())
 
 
-# ---------------------------------------------------------------------------
-# Rollout evaluation
-# ---------------------------------------------------------------------------
 @torch.no_grad()
 def evaluate(
     model,
@@ -124,9 +111,6 @@ def tune_action_threshold(
     return best_threshold, best_result
 
 
-# ---------------------------------------------------------------------------
-# Plot
-# ---------------------------------------------------------------------------
 def maybe_plot(result_csv: Path, fig_path: Path, algo: str, horizon: int):
     try:
         import pandas as pd
@@ -187,9 +171,6 @@ def maybe_plot(result_csv: Path, fig_path: Path, algo: str, horizon: int):
     print(f"saved plot: {fig_path}")
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--algo", required=True, choices=["dqn", "ppo", "ac", "sac"])
@@ -219,8 +200,7 @@ def main():
         "--action_threshold",
         type=float,
         default=None,
-        help="optional deployment threshold for P(a=maintain); "
-        "if omitted, uses argmax logits",
+        help="fixed threshold on P(maintain), argmax if omitted",
     )
     ap.add_argument(
         "--tune_thresholds",
@@ -234,7 +214,7 @@ def main():
     ap.add_argument("--val_episodes", type=int, default=100)
     ap.add_argument("--val_seed", type=int, default=10042)
     ap.add_argument("--inf_test_seed_offset", type=int, default=20000,
-                    help="informative test env seed = seed + offset; the offline data use env seed = seed")
+                    help="informative test env seed is seed + offset, the offline data use env seed = seed")
     ap.add_argument(
         "--risk_feature",
         action="store_true",

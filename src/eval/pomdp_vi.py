@@ -1,14 +1,12 @@
 """Model-based benchmarks for the learned policies (Case Study I).
 
-  vi        : grid value iteration on the belief simplex of the non-failure states (Kuhn
-              triangulation, step 1/N), with the estimated T_bel, the report pool of the setting as
-              the report distribution and the fitted Student-t likelihoods in the filter.  The greedy
-              one-step-lookahead policy is then rolled out in the simulator as in eval.py.
-  threshold : belief-threshold rule "maintain when b(K-1) + b(K) > c", c selected on the validation
-              rollouts from {0.005, 0.010, ..., 0.995}, then evaluated on the test rollouts.
+  vi         Grid value iteration on the simplex of the non-failure states (Kuhn triangulation,
+             step 1/N), using T_bel, the report pool of the setting and the fitted Student-t
+             likelihoods. The greedy one-step-lookahead policy is then rolled out as in eval.py.
+  threshold  Maintain when b(K-1) + b(K) > c, with c chosen on validation rollouts from
+             {0.005, 0.010, ..., 0.995}.
 
-Seeds follow eval.py: informative test seed 20000+s / validation 10042+s, no language s+1 / 10043+s,
-vague s+2 / 10044+s; 500 test and 100 validation episodes of H = 200.  One CSV row per run.
+Seeds, episode counts and H = 200 match eval.py. Each run writes one CSV row.
 
     python src/eval/pomdp_vi.py --setting informative --method vi --seed 42 \
         --out_csv outputs/sg_vi/informative_vi_cf500_s42.csv
@@ -38,7 +36,7 @@ def load(a, setting, seed):
     cache = {}
     orig = tm.log_likelihood
 
-    def ll(text):                       # memoised: rollouts revisit the same pool sentences
+    def ll(text):                       # cached, since rollouts reuse the same pool reports
         if text not in cache:
             cache[text] = np.asarray(orig(text), dtype=np.float64)
         return cache[text]

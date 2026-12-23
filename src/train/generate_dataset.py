@@ -1,32 +1,14 @@
-"""
-Offline dataset generation for belief-RL.
+"""Generate the offline dataset by rolling out a behavior policy in BeliefEnv.
 
-Runs BeliefEnv with a mixed behavior policy (random + stochastic threshold)
-and saves belief-state trajectories to disk.  Training scripts load this
-fixed dataset instead of interacting with the environment.
+The behavior policy takes a random action with probability eps_behavior. Otherwise it
+maintains when b(3) + b(4) exceeds a threshold drawn once per episode from
+Uniform(delta_lo, delta_hi), so that maintenance happens across a wide range of beliefs.
+Its log-probabilities are stored for the PPO importance ratio.
 
-Behavior policy
----------------
-With probability eps_behavior, take a uniform-random action (coverage).
-Otherwise, use a threshold rule: maintain if P(degraded) = b[2]+b[3] > delta,
-where delta is drawn once per episode from Uniform(delta_lo, delta_hi).
-Varying delta across episodes ensures the dataset contains maintenance
-demonstrations across a wide range of belief states, improving coverage
-for offline RL.
-The behavior log-probability is stored so that PPO's importance ratio is
-well-defined at training time.
+Writes outdir/dataset_lang.npz or outdir/dataset_nolang.npz with obs and next_obs
+(N, H, obs_dim) and actions, costs and logp_b (N, H).
 
-Output: data/dataset_{lang|nolang}.npz  with arrays
-    obs       (N, H, obs_dim)  float32  — belief states fed to policy
-    actions   (N, H)           int32
-    costs     (N, H)           float32
-    next_obs  (N, H, obs_dim)  float32
-    logp_b    (N, H)           float32  — log π_behavior(a|s)
-
-Usage
------
-    python generate_dataset.py --lang --episodes 3000 --outdir data/
-    python generate_dataset.py        --episodes 3000 --outdir data/
+    python src/train/generate_dataset.py --lang --expert_csv data/sg_informative.csv --outdir outputs/data/informative
 """
 
 import sys
@@ -40,17 +22,12 @@ from env import BeliefEnv, DEFAULT_EXPERT, DEFAULT_VAGUE_POOL, load_env_and_mode
 
 
 def behavior_action(obs: np.ndarray, eps: float, threshold: float):
-    """Mixed behavior: random w.p. eps, threshold otherwise.
-
-    threshold is sampled once per episode from Uniform(delta_lo, delta_hi).
-    Returns (action, log_prob_of_action_under_behavior).
-    """
-    b_deg = float(obs[2] + obs[3])  # b(s_{K-1}) + b(s_K): degraded + failure
+    """Random action with probability eps, threshold rule otherwise. Returns (action, log prob)."""
+    b_deg = float(obs[2] + obs[3])
     if np.random.rand() < eps:
         action = int(np.random.randint(0, 2))
     else:
         action = 1 if b_deg > threshold else 0
-    # Marginal probability under this episode's behavior policy
     p_maintain = eps * 0.5 + (1.0 - eps) * (1.0 if b_deg > threshold else 0.0)
     p_act = p_maintain if action == 1 else (1.0 - p_maintain)
     logp = float(np.log(p_act + 1e-8))
@@ -175,7 +152,7 @@ def main():
         lang_alpha=args.lang_alpha,
         obs_noise=args.obs_noise,
         eval_mode=True,
-    )  # fixed T_bel (mean), no Thompson sampling
+    )
 
     obs_dim = env.obs_dim
     N, H = args.episodes, args.horizon

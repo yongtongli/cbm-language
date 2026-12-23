@@ -1,11 +1,8 @@
-"""
-Case I language-informativeness sweep (policy-map figure): AC policy maps for report-noise probability eps
-(with probability eps a report is drawn independently of the state; the filter uses the
-mixture likelihood).
+"""Policy-map figure of the Case I report-noise sweep.
 
-Columns: eps = 0, 0.25, 0.5, 0.75, 1 (training seed 42).  Policies come from the noise
-sweep in run_sg.sh; actions use the validation-tuned P(maintain) threshold stored by
-eval_noise_sweep.py.
+One column per noise level eps = 0, 0.25, 0.5, 0.75, 1 (AC, training seed 42). With
+probability eps a report is drawn independently of the state, and the filter uses the mixture
+likelihood. Actions use the validation-tuned threshold saved by eval_noise_sweep.py.
 
     python src/plots/plot_sg_noise_sweep.py --algo ac --outdir outputs/sg_plots
 """
@@ -26,7 +23,6 @@ import matplotlib.patches as mpatches
 from models import PolicyNet
 from env import load_env_and_model, BeliefEnv
 
-# ── SG paths ──────────────────────────────────────────────────────────────────
 SG_LABELED = "data/sg_trajectories.csv"
 SG_EXPERT = "data/sg_informative.csv"
 EMISSION_MODEL = "outputs/sg_model/student_em.joblib"
@@ -34,7 +30,6 @@ T_BEL = "outputs/sg_model/t_bel.csv"
 RNOISE = "outputs/sg_rnoise"
 CKPT_SEED = 42
 
-# ── constants ─────────────────────────────────────────────────────────────────
 OBS_DIM = 5
 N_ACTIONS = 2
 HIDDEN = 128
@@ -222,7 +217,6 @@ def draw_panel(
         ax.scatter(cx, cy, s=70, c=cc, edgecolors="k", linewidths=0.6, zorder=10)
 
 
-# ── main ──────────────────────────────────────────────────────────────────────
 
 
 def main():
@@ -232,7 +226,7 @@ def main():
         type=str,
         default=None,
         choices=["ac", "ppo", "sac"],
-        help="single algo; omit for all three rows",
+        help="one algorithm, or all three rows if omitted",
     )
     ap.add_argument(
         "--noise_levels", type=float, nargs="+", default=DEFAULT_NOISE_LEVELS
@@ -254,7 +248,6 @@ def main():
     x, y = project_barycentric(beliefs)
     bg_tau_norm = args.bg_tau / TAU_MAX
 
-    # load nets + trajectories
     nets = {}
     traj_data = {}
     for algo in algos:
@@ -291,7 +284,7 @@ def main():
         col_label = r"$\rho$" + f" = {eps:g}"
         axes[0][ci].set_title(col_label, fontsize=20, fontweight="bold", pad=5)
 
-    # algo row labels — positioned close to the left edge of the subplot area
+    # algorithm labels at the left edge of each row
     top, bot = 0.94, 0.07
     if n_rows > 1:
         for ri, algo in enumerate(algos):

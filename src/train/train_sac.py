@@ -1,8 +1,7 @@
 """Offline discrete SAC for cost minimization.
 
-The twin critics estimate cumulative cost, so the pessimistic aggregation is
-their maximum. The policy loss also includes behavior-cloning regularization.
-Use ``--double_q min`` to reproduce the earlier optimistic aggregation.
+The twin critics estimate cost, so the pessimistic estimate is their maximum. The policy
+loss adds a behavior-cloning term.
 """
 
 import sys
@@ -55,7 +54,7 @@ def main():
         "--double_q",
         choices=["max", "min"],
         default="max",
-        help="twin-critic aggregation; max is pessimistic for costs",
+        help="twin-critic aggregation, max is the pessimistic choice for costs",
     )
     ap.add_argument("--hidden", type=int, default=128)
     ap.add_argument("--batch_size", type=int, default=128)
@@ -69,7 +68,7 @@ def main():
     random.seed(args.seed)
     torch.manual_seed(args.seed)
 
-    # ---- load dataset → flat transition list --------------------------------
+    # flatten the episodes into transitions
     data = np.load(args.dataset)
     obs = data["obs"]  # (N, H, obs_dim)
     actions = data["actions"]  # (N, H)
@@ -119,7 +118,7 @@ def main():
             xb2 = torch.tensor(np.array([t[3] for t in batch]), dtype=torch.float32)
             alpha = log_alpha.exp().detach().clamp(min=args.alpha_min)
 
-            # ---- Q update (cost minimization) --------------------------------
+            # Q update
             with torch.no_grad():
                 next_logits = policy(xb2)
                 next_logp = F.log_softmax(next_logits, dim=1)
@@ -139,7 +138,7 @@ def main():
             opt_q1.step()
             opt_q2.step()
 
-            # ---- policy update ----------------------------------------------
+            # policy update
             logits_cur = policy(xb)
             logp_cur = F.log_softmax(logits_cur, dim=1)
             prob_cur = logp_cur.exp()
@@ -152,7 +151,7 @@ def main():
             torch.nn.utils.clip_grad_norm_(policy.parameters(), 1.0)
             opt_pi.step()
 
-            # ---- alpha update -----------------------------------------------
+            # temperature update
             entropy_batch = -(prob_cur.detach() * logp_cur.detach()).sum(1)
             alpha_loss = (log_alpha * (entropy_batch - args.target_entropy)).mean()
             opt_alpha.zero_grad()

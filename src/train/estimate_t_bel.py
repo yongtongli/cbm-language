@@ -1,5 +1,5 @@
-"""Estimate T_bel by continuous-emission Baum-Welch from the ordered labeled trajectories
-(state labels are not read) under a fitted emission model, and save it.
+"""Estimate T_bel by Baum-Welch from the report sequences, with the fitted emission model
+held fixed. State labels are not used.
 
     python src/train/estimate_t_bel.py --labeled data/sg_trajectories.csv \
         --emission_model outputs/sg_model/student_em.joblib --out outputs/sg_model/t_bel.csv

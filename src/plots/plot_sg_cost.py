@@ -8,7 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Run from the repo root after run_sg.sh: outputs/ and figures/ live there, not under src/.
+# Run from the repo root after run_sg.sh.
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "outputs"
 FIG = ROOT / "figures"
