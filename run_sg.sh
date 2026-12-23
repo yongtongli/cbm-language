@@ -2,10 +2,10 @@
 # SG (steam-generator) synthetic benchmark pipeline (Case Study I)
 #   1. observation model and T_bel: by default the fitted Student-t model and the Baum-Welch
 #      estimate used in the paper (checkpoints/sg_model/, which also caches the Voyage-3
-#      embeddings of every report in data/); FIT_MODEL=1 refits both from data/ (needs
-#      VOYAGE_API_KEY; Voyage embeddings are not bit-reproducible, so results differ slightly)
+#      embeddings of every report in data/). FIT_MODEL=1 refits both from data/. This needs
+#      VOYAGE_API_KEY, and since Voyage embeddings are not bit-reproducible, results differ slightly.
 #   2. 9 runs: 3 algos (AC / PPO / SAC) x 3 language conditions (informative / vague / none)
-#   3. report-noise sweep for Figures 5 and 6 (AC; set NOISE_SWEEP=0 to skip)
+#   3. report-noise sweep for the policy-map and value-gap figures (AC, set NOISE_SWEEP=0 to skip)
 #   4. value iteration and belief-threshold benchmarks, cost-ratio sensitivity, and the
 #      optimal-policy curve of the value-gap figure (set MODEL_BENCH=0 to skip)
 #
@@ -34,8 +34,10 @@ DATA_OUT="outputs/sg_data"
 
 mkdir -p "$MODEL_OUT" "$DATA_OUT"
 
-if [[ "$FIT_MODEL" == 1 ]]; then
-    if [[ -z "${VOYAGE_API_KEY:-}" ]]; then
+if [[ "$FIT_MODEL" == 1 ]]
+then
+    if [[ -z "${VOYAGE_API_KEY:-}" ]]
+    then
         echo "ERROR: FIT_MODEL=1 needs VOYAGE_API_KEY (export VOYAGE_API_KEY=...)."
         exit 1
     fi
@@ -75,9 +77,11 @@ LANG_DATA="$DATA_OUT/informative/dataset_lang.npz"
 VAGUE_DATA="$DATA_OUT/vague/dataset_lang.npz"
 NOLANG_DATA="$DATA_OUT/nolang/dataset_nolang.npz"
 
-for algo in ac ppo sac; do
+for algo in ac ppo sac
+do
     extra=()
-    if [[ "$algo" == sac ]]; then
+    if [[ "$algo" == sac ]]
+    then
         extra=(--double_q max)
     fi
     echo "Training $algo (informative / vague / no language)..."
@@ -102,7 +106,8 @@ TUNE_COMMON=(
     --val_episodes 100
 )
 
-for algo in ac ppo sac; do
+for algo in ac ppo sac
+do
     python src/eval/eval.py \
         --algo "$algo" \
         --with_ckpt "outputs/sg_${algo}_lang/policy_net.pt" \
@@ -126,11 +131,14 @@ python src/plots/plot_belief_heatmap.py --outdir outputs/sg_plots
 python src/plots/plot_belief_accuracy.py --outdir outputs/sg_plots
 
 # Report-noise sweep: with probability eps a report is drawn from the pool of a uniformly chosen
-# non-failure state; the belief filter uses the corresponding mixture likelihood.
-if [[ "$NOISE_SWEEP" == 1 ]]; then
+# non-failure state. The belief filter uses the corresponding mixture likelihood.
+if [[ "$NOISE_SWEEP" == 1 ]]
+then
     R=outputs/sg_rnoise
-    for s in $NOISE_SEEDS; do
-        for e in $EPS_LIST; do
+    for s in $NOISE_SEEDS
+    do
+        for e in $EPS_LIST
+        do
             echo "Noise sweep: eps=$e seed=$s"
             data_dir="$R/data_e${e}_s$s"
             run_dir="$R/ac_e${e}_s$s"
@@ -149,18 +157,24 @@ fi
 # Model-based benchmarks: grid value iteration and the belief-threshold rule for the three
 # language conditions at c_f = 500, both for c_f = 250, 1000, 2000 (cost-ratio sensitivity),
 # and the optimal-POMDP curve of the value-gap figure (reports sampled from the fitted Student-t).
-if [[ "$MODEL_BENCH" == 1 ]]; then
+if [[ "$MODEL_BENCH" == 1 ]]
+then
     B=outputs/sg_vi
-    for cf in 500 250 1000 2000; do
-        for st in informative vague no_lang; do
-            for m in vi threshold; do
+    for cf in 500 250 1000 2000
+    do
+        for st in informative vague no_lang
+        do
+            for m in vi threshold
+            do
                 python src/eval/pomdp_vi.py --setting "$st" --method "$m" --seed "$SEED" --c_f "$cf" \
                     --emission_model "$EMISSION" --t_bel "$T_BEL" --out_csv "$B/${st}_${m}_cf${cf}_s$SEED.csv"
             done
         done
     done
-    if [[ "$NOISE_SWEEP" == 1 ]]; then
-        for ss in 0 1; do
+    if [[ "$NOISE_SWEEP" == 1 ]]
+    then
+        for ss in 0 1
+        do
             python src/eval/vi_bound_curve.py --sample_seed "$ss" --emission_model "$EMISSION" \
                 --t_bel "$T_BEL" --out_csv "$B/bound_vi_s$ss.csv"
         done
@@ -169,7 +183,8 @@ if [[ "$MODEL_BENCH" == 1 ]]; then
 fi
 
 echo "Done."
-for f in outputs/sg_eval_*/compare.csv; do
+for f in outputs/sg_eval_*/compare.csv
+do
     echo ""
     echo "--- $f ---"
     cat "$f"
